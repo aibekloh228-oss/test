@@ -1,0 +1,116 @@
+{
+ "_help": "Описание персонажей. Меняйте цвета/причёски/одежду, добавляйте своих. reference — путь к фото (assets/refs/..), из него tools/palette.py подскажет цвета. sprite — готовая PNG-картинка вместо рисованного героя (необязательно).",
+ "characters": {
+  "son": {
+   "name": "Сын",
+   "gender": "m",
+   "build": "slim",
+   "reference": null,
+   "sprite": null,
+   "skin": "#f6d6c0",
+   "skin2": "#e3ad92",
+   "hair": "#d8b068",
+   "hair2": "#f0d090",
+   "hairStyle": "swoop",
+   "brow": "#b88a4a",
+   "eye": "#5a86b8",
+   "outfit": "sweater",
+   "top": "#a9abb2",
+   "top2": "#8a8c94",
+   "accessories": [],
+   "face": {
+    "fw": 1.05,
+    "fh": 1.0,
+    "chin": -1,
+    "lid": 0.05,
+    "blush": 0.2,
+    "smile0": 0.2,
+    "bw": 4.0
+   },
+   "voice": {
+    "model": "ru_RU-dmitri-medium",
+    "pitch": 3,
+    "speed": 1.0
+   }
+  },
+  "father": {
+   "name": "Отец",
+   "gender": "m",
+   "build": "big",
+   "reference": null,
+   "sprite": null,
+   "skin": "#ecb89e",
+   "skin2": "#c98b74",
+   "hair": "#ecb89e",
+   "hair2": "#d9a086",
+   "hairStyle": "bald",
+   "brow": "#6a3a2a",
+   "eye": "#4a3a30",
+   "outfit": "polo",
+   "top": "#17171d",
+   "top2": "#0b0b10",
+   "accessories": [
+    "stubble"
+   ],
+   "face": {
+    "fw": 1.18,
+    "fh": 1.0,
+    "chin": 3,
+    "lid": 0.25,
+    "cheek": 0.15,
+    "smile0": -0.8,
+    "bw": 7.5,
+    "browAng": 0.6
+   },
+   "voice": {
+    "model": "ru_RU-denis-medium",
+    "pitch": -2,
+    "speed": 1.05
+   }
+  },
+  "mentor": {
+   "name": "Наставник",
+   "gender": "m",
+   "build": "slim",
+   "reference": null,
+   "sprite": null,
+   "skin": "#dba988",
+   "skin2": "#bf8a6c",
+   "hair": "#1d1612",
+   "hair2": "#4a382e",
+   "hairStyle": "quiff",
+   "brow": "#1d1612",
+   "eye": "#3a2a20",
+   "outfit": "shirt",
+   "top": "#f3f5fb",
+   "top2": "#cfd4e4",
+   "accessories": [
+    "watch"
+   ],
+   "face": {
+    "fw": 1.02,
+    "fh": 1.02,
+    "chin": 1,
+    "lid": 0.1,
+    "smile0": 1.1,
+    "bw": 5.2
+   },
+   "voice": {
+    "model": "ru_RU-dmitri-medium",
+    "pitch": 0,
+    "speed": 1.0
+   }
+  },
+  "narrator": {
+   "name": "Диктор",
+   "gender": "f",
+   "visible": false,
+   "voice": {
+    "model": "ru_RU-irina-medium",
+    "pitch": 0,
+    "speed": 1.0
+   }
+  }
+ },
+ "voices_dir": "assets/voices"
+}

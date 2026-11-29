@@ -1,0 +1,7 @@
+out/
+*.mp3
+*.m4a
+*.wav
+assets/refs/*
+!assets/refs/.gitkeep
+assets/voices/*

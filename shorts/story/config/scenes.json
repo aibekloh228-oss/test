@@ -1,0 +1,1007 @@
+{
+ "_help": "Раскадровка. Сцена привязана к репликам (lines) и долям from/to. cast.char — id из characters.json, say — id реплики (рот двигается только во время неё), mood: angry|scared|sad|happy|shock|plead|proud|neutral. camera.move: push|pull|panL|panR|dutch|shake|punch|rise|orbit. tr: cut|whip|flash|dissolve.",
+ "style": {
+  "subtitles": {
+   "mode": "reveal",
+   "y": 0.8,
+   "size": 0.072
+  },
+  "fadeOut": 0.8
+ },
+ "scenes": [
+  {
+   "lines": [
+    "l1"
+   ],
+   "from": 0,
+   "to": 0.5,
+   "lead": 0.4,
+   "bg": "room",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "father",
+     "pose": "fist",
+     "x": 270,
+     "y": 1010,
+     "s": 1.55,
+     "flip": false,
+     "say": "l1",
+     "mood": "angry"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "push",
+    "amt": 0.14
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "cut",
+   "note": "отец орёт про коробки"
+  },
+  {
+   "lines": [
+    "l1"
+   ],
+   "from": 0.5,
+   "to": 1,
+   "lead": 0.0,
+   "bg": "room",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "son",
+     "pose": "idle",
+     "x": 270,
+     "y": 1010,
+     "s": 1.6,
+     "flip": false,
+     "mood": "scared"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "pull",
+    "amt": 0.12
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "реакция сына"
+  },
+  {
+   "lines": [
+    "l2"
+   ],
+   "from": 0,
+   "to": 0.55,
+   "lead": 0.0,
+   "bg": "room",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "father",
+     "pose": "point",
+     "x": 230,
+     "y": 1010,
+     "s": 1.55,
+     "flip": false,
+     "say": "l2",
+     "mood": "angry"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "punch",
+    "amt": 0.1
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "«какой ещё перекуп?»"
+  },
+  {
+   "lines": [
+    "l2"
+   ],
+   "from": 0.55,
+   "to": 1,
+   "lead": 0.0,
+   "bg": "room",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "son",
+     "pose": "idle",
+     "x": 120,
+     "y": 948,
+     "s": 1.15,
+     "flip": false,
+     "mood": "scared"
+    },
+    {
+     "char": "father",
+     "pose": "fist",
+     "x": 400,
+     "y": 983,
+     "s": 1.3,
+     "flip": true,
+     "say": "l2",
+     "mood": "angry"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "pull",
+    "amt": 0.14
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "общий план: отец давит"
+  },
+  {
+   "lines": [
+    "l3"
+   ],
+   "from": 0,
+   "to": 1,
+   "lead": 0.2,
+   "bg": "room",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "son",
+     "pose": "plead",
+     "x": 270,
+     "y": 1010,
+     "s": 1.7,
+     "flip": false,
+     "say": "l3",
+     "mood": "plead"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "push",
+    "amt": 0.12
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "сын просит один месяц"
+  },
+  {
+   "lines": [
+    "l4"
+   ],
+   "from": 0,
+   "to": 0.6,
+   "lead": 0.0,
+   "bg": "room",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "father",
+     "pose": "fist",
+     "x": 270,
+     "y": 1010,
+     "s": 1.6,
+     "flip": false,
+     "say": "l4",
+     "mood": "angry"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "shake",
+    "amt": 1
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "whip",
+   "note": "отец гонит вон"
+  },
+  {
+   "lines": [
+    "l4"
+   ],
+   "from": 0.6,
+   "to": 1,
+   "lead": 0.0,
+   "bg": "room",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "son",
+     "pose": "shock",
+     "x": 380,
+     "y": 1010,
+     "s": 1.4,
+     "flip": false,
+     "mood": "shock"
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 150,
+     "y": 440,
+     "s": 1,
+     "z": 0
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amt": 0.08
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "хлопает дверь"
+  },
+  {
+   "lines": [
+    "l5"
+   ],
+   "from": 0,
+   "to": 1,
+   "lead": 0.3,
+   "bg": "yard",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "son",
+     "pose": "idle",
+     "x": 300,
+     "y": 1020,
+     "s": 1.5,
+     "flip": false,
+     "say": "l5",
+     "mood": "sad"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "push",
+    "amt": 0.12
+   },
+   "fx": [],
+   "tr": "dissolve",
+   "note": "сын среди коробок на газоне"
+  },
+  {
+   "lines": [
+    "l6"
+   ],
+   "from": 0,
+   "to": 0.4,
+   "lead": 0.0,
+   "bg": "suburb",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "mentor",
+     "pose": "idle",
+     "x": -173,
+     "y": 791,
+     "s": 0.62,
+     "flip": false,
+     "mood": "happy",
+     "x2": 327,
+     "inCar": true
+    }
+   ],
+   "props": [
+    {
+     "type": "carBody",
+     "x": 300,
+     "y": 740,
+     "s": 1.9,
+     "z": -1,
+     "part": "back",
+     "slide": [
+      -200,
+      300
+     ],
+     "col": "#7a8498"
+    },
+    {
+     "type": "carBody",
+     "x": 300,
+     "y": 740,
+     "s": 1.9,
+     "z": 1,
+     "part": "front",
+     "slide": [
+      -200,
+      300
+     ],
+     "col": "#7a8498"
+    }
+   ],
+   "camera": {
+    "move": "panL",
+    "amt": 0.3
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "whip",
+   "note": "подъезжает дорогая машина"
+  },
+  {
+   "lines": [
+    "l6"
+   ],
+   "from": 0.4,
+   "to": 1,
+   "lead": 0.0,
+   "bg": "suburb",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "mentor",
+     "pose": "idle",
+     "x": 327,
+     "y": 791,
+     "s": 0.62,
+     "flip": false,
+     "say": "l6",
+     "mood": "happy",
+     "inCar": true
+    },
+    {
+     "char": "son",
+     "pose": "idle",
+     "x": 110,
+     "y": 885,
+     "s": 0.9,
+     "flip": false,
+     "mood": "scared"
+    }
+   ],
+   "props": [
+    {
+     "type": "carBody",
+     "x": 300,
+     "y": 740,
+     "s": 1.9,
+     "z": -1,
+     "part": "back",
+     "col": "#7a8498"
+    },
+    {
+     "type": "carBody",
+     "x": 300,
+     "y": 740,
+     "s": 1.9,
+     "z": 1,
+     "part": "front",
+     "col": "#7a8498"
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amt": 0.1
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "наставник из окна: «это твой товар?»"
+  },
+  {
+   "lines": [
+    "l7"
+   ],
+   "from": 0,
+   "to": 0.5,
+   "lead": 0.0,
+   "bg": "suburb",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "mentor",
+     "pose": "present",
+     "x": 270,
+     "y": 1010,
+     "s": 1.6,
+     "flip": false,
+     "say": "l7",
+     "mood": "happy"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "push",
+    "amt": 0.12
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "«по-взрослому? запрыгивай»"
+  },
+  {
+   "lines": [
+    "l7"
+   ],
+   "from": 0.5,
+   "to": 1,
+   "lead": 0.0,
+   "bg": "suburb",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "son",
+     "pose": "idle",
+     "x": 270,
+     "y": 1010,
+     "s": 1.6,
+     "flip": false,
+     "mood": "happy"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "pull",
+    "amt": 0.1
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "сын удивлён и рад"
+  },
+  {
+   "lines": [
+    "l8"
+   ],
+   "from": 0,
+   "to": 0.5,
+   "lead": 0.0,
+   "bg": "photoStudio",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "mentor",
+     "pose": "point",
+     "x": 130,
+     "y": 990,
+     "s": 1.35,
+     "flip": false,
+     "say": "l8",
+     "mood": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "shirtHang",
+     "x": 360,
+     "y": 560,
+     "s": 1.5,
+     "z": 0
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amt": 0.1
+   },
+   "fx": [],
+   "tr": "whip",
+   "note": "первое — свет"
+  },
+  {
+   "lines": [
+    "l8"
+   ],
+   "from": 0.5,
+   "to": 1,
+   "lead": 0.0,
+   "bg": "photoStudio",
+   "bgp": {},
+   "cast": [],
+   "props": [
+    {
+     "type": "shirtBig",
+     "x": 270,
+     "y": 470,
+     "s": 2.3,
+     "z": 0
+    }
+   ],
+   "camera": {
+    "move": "pull",
+    "amt": 0.12
+   },
+   "fx": [
+    "flash"
+   ],
+   "tr": "cut",
+   "note": "вещь сияет"
+  },
+  {
+   "lines": [
+    "l9"
+   ],
+   "from": 0,
+   "to": 1,
+   "lead": 0.0,
+   "bg": "photoStudio",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "son",
+     "pose": "idle",
+     "x": 120,
+     "y": 980,
+     "s": 1.3,
+     "flip": false,
+     "mood": "happy"
+    },
+    {
+     "char": "mentor",
+     "pose": "present",
+     "x": 400,
+     "y": 1010,
+     "s": 1.45,
+     "flip": true,
+     "say": "l9",
+     "mood": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "backdrop",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "z": -1
+    }
+   ],
+   "camera": {
+    "move": "panR",
+    "amt": 0.4
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "второе — фон"
+  },
+  {
+   "lines": [
+    "l10"
+   ],
+   "from": 0,
+   "to": 0.6,
+   "lead": 0.0,
+   "bg": "loft",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "son",
+     "pose": "dslr",
+     "x": 270,
+     "y": 1010,
+     "s": 1.6,
+     "flip": false,
+     "say": "l10",
+     "mood": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "shutter",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "z": 1
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amt": 0.12
+   },
+   "fx": [],
+   "tr": "whip",
+   "note": "сын снимает на фоне города"
+  },
+  {
+   "lines": [
+    "l10"
+   ],
+   "from": 0.6,
+   "to": 1,
+   "lead": 0.0,
+   "bg": "loft",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "son",
+     "pose": "dslr",
+     "x": 270,
+     "y": 1190,
+     "s": 2.6,
+     "flip": false,
+     "mood": "proud"
+    }
+   ],
+   "props": [
+    {
+     "type": "shutter",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "z": 1
+    }
+   ],
+   "camera": {
+    "move": "punch",
+    "amt": 0.08
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "камера крупно, вспышка"
+  },
+  {
+   "lines": [
+    "l11"
+   ],
+   "from": 0,
+   "to": 1,
+   "lead": 0.0,
+   "bg": "soft",
+   "bgp": {},
+   "cast": [],
+   "props": [
+    {
+     "type": "appScreen",
+     "x": 270,
+     "y": 470,
+     "s": 1.3,
+     "z": 0,
+     "rot": -0.03
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amt": 0.1
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "публикация в приложении и первые заказы"
+  },
+  {
+   "lines": [
+    "l12"
+   ],
+   "from": 0,
+   "to": 0.5,
+   "lead": 0.0,
+   "bg": "warehouse",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "son",
+     "pose": "cross",
+     "x": 270,
+     "y": 1010,
+     "s": 1.5,
+     "flip": false,
+     "mood": "proud"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "push",
+    "amt": 0.14
+   },
+   "fx": [],
+   "tr": "dissolve",
+   "note": "склад вместо гаража"
+  },
+  {
+   "lines": [
+    "l12"
+   ],
+   "from": 0.5,
+   "to": 1,
+   "lead": 0.0,
+   "bg": "warehouse",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "son",
+     "pose": "idle",
+     "x": 150,
+     "y": 980,
+     "s": 1.3,
+     "flip": false,
+     "mood": "proud"
+    },
+    {
+     "char": "mentor",
+     "pose": "present",
+     "x": 390,
+     "y": 980,
+     "s": 1.3,
+     "flip": true,
+     "mood": "happy"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "panL",
+    "amt": 0.4
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "whip",
+   "note": "команда идёт по складу"
+  },
+  {
+   "lines": [
+    "l13"
+   ],
+   "from": 0,
+   "to": 0.45,
+   "lead": 0.0,
+   "bg": "warehouseExt",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "father",
+     "pose": "idle",
+     "x": -257,
+     "y": 810,
+     "s": 0.5,
+     "flip": false,
+     "mood": "angry",
+     "x2": 373,
+     "inCar": true
+    }
+   ],
+   "props": [
+    {
+     "type": "carBody",
+     "x": 330,
+     "y": 745,
+     "s": 1.6,
+     "z": -1,
+     "part": "back",
+     "slide": [
+      -400,
+      330
+     ],
+     "col": "#3a3e50",
+     "dark": "#10121a"
+    },
+    {
+     "type": "carBody",
+     "x": 330,
+     "y": 745,
+     "s": 1.6,
+     "z": 1,
+     "part": "front",
+     "slide": [
+      -400,
+      330
+     ],
+     "col": "#3a3e50",
+     "dark": "#10121a"
+    }
+   ],
+   "camera": {
+    "move": "panR",
+    "amt": 0.3
+   },
+   "fx": [],
+   "tr": "dissolve",
+   "note": "отец подъезжает к складу"
+  },
+  {
+   "lines": [
+    "l13"
+   ],
+   "from": 0.45,
+   "to": 1,
+   "lead": 0.0,
+   "bg": "warehouseExt",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "father",
+     "pose": "idle",
+     "x": 270,
+     "y": 1010,
+     "s": 1.6,
+     "flip": false,
+     "say": "l13",
+     "mood": "shock"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "punch",
+    "amt": 0.1
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "«это всё твоё?!»"
+  },
+  {
+   "lines": [
+    "l14"
+   ],
+   "from": 0,
+   "to": 1,
+   "lead": 0.2,
+   "bg": "warehouseExt",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "son",
+     "pose": "idle",
+     "x": 130,
+     "y": 980,
+     "s": 1.3,
+     "flip": false,
+     "say": "l14",
+     "mood": "proud"
+    },
+    {
+     "char": "mentor",
+     "pose": "hip",
+     "x": 400,
+     "y": 980,
+     "s": 1.3,
+     "flip": true,
+     "mood": "happy"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "push",
+    "amt": 0.12
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "«месяц прошёл, пап»"
+  },
+  {
+   "lines": [
+    "l15"
+   ],
+   "from": 0,
+   "to": 0.35,
+   "lead": 0.0,
+   "bg": "luxury",
+   "bgp": {},
+   "cast": [],
+   "props": [
+    {
+     "type": "carBody",
+     "x": 300,
+     "y": 780,
+     "s": 1.7,
+     "z": 0,
+     "part": "back",
+     "slide": [
+      -460,
+      300
+     ],
+     "col": "#c8283a",
+     "dark": "#3a0a10"
+    },
+    {
+     "type": "carBody",
+     "x": 300,
+     "y": 780,
+     "s": 1.7,
+     "z": 1,
+     "part": "front",
+     "slide": [
+      -460,
+      300
+     ],
+     "col": "#c8283a",
+     "dark": "#3a0a10"
+    }
+   ],
+   "camera": {
+    "move": "shake",
+    "amt": 1
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "whip",
+   "note": "дорогая машина"
+  },
+  {
+   "lines": [
+    "l15"
+   ],
+   "from": 0.35,
+   "to": 0.7,
+   "lead": 0.0,
+   "bg": "luxury",
+   "bgp": {},
+   "cast": [],
+   "props": [
+    {
+     "type": "watchBig",
+     "x": 270,
+     "y": 470,
+     "s": 1.5,
+     "z": 0
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amt": 0.14
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "часы крупно"
+  },
+  {
+   "lines": [
+    "l15"
+   ],
+   "from": 0.7,
+   "to": 1,
+   "lead": 0.0,
+   "bg": "luxury",
+   "bgp": {},
+   "cast": [
+    {
+     "char": "son",
+     "pose": "idle",
+     "x": 150,
+     "y": 980,
+     "s": 1.3,
+     "flip": false,
+     "mood": "proud"
+    },
+    {
+     "char": "mentor",
+     "pose": "present",
+     "x": 390,
+     "y": 980,
+     "s": 1.3,
+     "flip": true,
+     "mood": "happy"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "pull",
+    "amt": 0.14
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "успех: закат"
+  },
+  {
+   "lines": [
+    "l16"
+   ],
+   "from": 0,
+   "to": 1,
+   "lead": 0.2,
+   "bg": "endcard",
+   "bgp": {},
+   "cast": [],
+   "props": [
+    {
+     "type": "endText",
+     "x": 0,
+     "y": 330,
+     "s": 1,
+     "z": 0
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amt": 0.06
+   },
+   "fx": [],
+   "tr": "dissolve",
+   "note": "титры"
+  }
+ ]
+}

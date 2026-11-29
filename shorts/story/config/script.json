@@ -1,0 +1,128 @@
+{
+ "_help": "Сценарий и тайминги. mode='tts' — тайминги считаются по озвучке (tools/tts.py) и start/end игнорируются. mode='file' — вы кладёте свой аудиофайл (audio.file) и пишете start/end вручную (секунды). Текст субтитров берётся ТОЛЬКО отсюда.",
+ "language": "ru",
+ "audio": {
+  "mode": "tts",
+  "file": null,
+  "music": "synth",
+  "musicFile": null,
+  "gap": 0.3,
+  "lead": 0.4,
+  "tail": 1.6,
+  "musicVolume": 0.5
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "speaker": "father",
+   "text": "Шестнадцать лет! Весь дом завален коробками!",
+   "start": null,
+   "end": null
+  },
+  {
+   "id": "l2",
+   "speaker": "father",
+   "text": "Какой ещё перекуп? У тебя ноль опыта!",
+   "start": null,
+   "end": null
+  },
+  {
+   "id": "l3",
+   "speaker": "son",
+   "text": "Пап, дай мне один месяц. Всего один.",
+   "start": null,
+   "end": null
+  },
+  {
+   "id": "l4",
+   "speaker": "father",
+   "text": "Хватит! Забирай свой хлам и выметайся!",
+   "start": null,
+   "end": null
+  },
+  {
+   "id": "l5",
+   "speaker": "son",
+   "text": "Один месяц… Мне нужен всего один шанс.",
+   "start": null,
+   "end": null
+  },
+  {
+   "id": "l6",
+   "speaker": "mentor",
+   "text": "Эй, парень! Это всё твой товар?",
+   "start": null,
+   "end": null
+  },
+  {
+   "id": "l7",
+   "speaker": "mentor",
+   "text": "Хочешь заниматься этим по-взрослому? Запрыгивай.",
+   "start": null,
+   "end": null
+  },
+  {
+   "id": "l8",
+   "speaker": "mentor",
+   "text": "Первое — свет. Вещь должна сиять.",
+   "start": null,
+   "end": null
+  },
+  {
+   "id": "l9",
+   "speaker": "mentor",
+   "text": "Второе — фон. Чистая стена, никакого хаоса.",
+   "start": null,
+   "end": null
+  },
+  {
+   "id": "l10",
+   "speaker": "son",
+   "text": "Понял. Снимаю!",
+   "start": null,
+   "end": null
+  },
+  {
+   "id": "l11",
+   "speaker": "mentor",
+   "text": "Третье — публикуй. Хорошее фото продаёт за тебя.",
+   "start": null,
+   "end": null
+  },
+  {
+   "id": "l12",
+   "speaker": "narrator",
+   "text": "Заказы пошли. Склад вместо гаража.",
+   "start": null,
+   "end": null
+  },
+  {
+   "id": "l13",
+   "speaker": "father",
+   "text": "Это всё… твоё?!",
+   "start": null,
+   "end": null
+  },
+  {
+   "id": "l14",
+   "speaker": "son",
+   "text": "Месяц прошёл, пап.",
+   "start": null,
+   "end": null
+  },
+  {
+   "id": "l15",
+   "speaker": "narrator",
+   "text": "Дорогие машины, часы, свобода. А всё началось с одной коробки.",
+   "start": null,
+   "end": null
+  },
+  {
+   "id": "l16",
+   "speaker": "narrator",
+   "text": "Начни с малого. Дойди до большого.",
+   "start": null,
+   "end": null
+  }
+ ]
+}
