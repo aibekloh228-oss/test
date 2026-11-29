@@ -1,0 +1,1065 @@
+{
+ "fps": 30,
+ "scenes": [
+  {
+   "line": 0,
+   "from": 0,
+   "to": 1,
+   "bg": "city",
+   "bgp": {},
+   "cast": [],
+   "props": [
+    {
+     "type": "crown",
+     "x": 270,
+     "y": 330,
+     "s": 1.5,
+     "z": 0
+    }
+   ],
+   "camera": {
+    "move": "pull",
+    "amt": 0.3
+   },
+   "fx": [
+    "title:ДИНАСТИЯ"
+   ],
+   "tr": "cut",
+   "note": "заставка: корона над ночным городом"
+  },
+  {
+   "line": 1,
+   "from": 0,
+   "to": 1,
+   "bg": "money",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "B",
+     "pose": "cheer",
+     "x": 270,
+     "y": 980,
+     "s": 1.55,
+     "flip": false,
+     "mouth": "sing",
+     "smile": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "counter",
+     "x": 270,
+     "y": 230,
+     "s": 1,
+     "z": 0
+    }
+   ],
+   "camera": {
+    "move": "punch",
+    "amt": 0.1
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "flash",
+   "note": "счётчик 1 000 000, купюры"
+  },
+  {
+   "line": 2,
+   "from": 0,
+   "to": 0.34,
+   "bg": "stage",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "A",
+     "pose": "trophy",
+     "x": 270,
+     "y": 960,
+     "s": 1.55,
+     "flip": false,
+     "smile": 1,
+     "mouth": "sing"
+    }
+   ],
+   "props": [
+    {
+     "type": "flash",
+     "x": 0,
+     "y": 0,
+     "s": 1,
+     "z": 1,
+     "a": 0.35
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amt": 0.18
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "whip",
+   "note": "кубок над головой"
+  },
+  {
+   "line": 2,
+   "from": 0.34,
+   "to": 0.67,
+   "bg": "city",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "G1",
+     "pose": "cheer",
+     "x": 110,
+     "y": 1000,
+     "s": 1.25,
+     "flip": false,
+     "mouth": "sing"
+    },
+    {
+     "id": "G2",
+     "pose": "cheer",
+     "x": 430,
+     "y": 1000,
+     "s": 1.25,
+     "flip": true,
+     "mouth": "sing"
+    }
+   ],
+   "props": [
+    {
+     "type": "trophyBig",
+     "x": 270,
+     "y": 620,
+     "s": 3.1,
+     "z": -1
+    }
+   ],
+   "camera": {
+    "move": "dutch",
+    "amt": 0.1
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "cut",
+   "note": "кубок крупно, девушки кричат"
+  },
+  {
+   "line": 2,
+   "from": 0.67,
+   "to": 1,
+   "bg": "stage",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "B",
+     "pose": "vsign",
+     "x": 270,
+     "y": 1020,
+     "s": 1.85,
+     "flip": false,
+     "smile": 1,
+     "mouth": "sing"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "punch",
+    "amt": 0.1
+   },
+   "fx": [
+    "flash"
+   ],
+   "tr": "flash",
+   "note": "чемпион, V-знак"
+  },
+  {
+   "line": 3,
+   "from": 0,
+   "to": 0.34,
+   "bg": "city",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "B",
+     "pose": "film",
+     "x": 270,
+     "y": 1010,
+     "s": 1.7,
+     "flip": false,
+     "brow": 1
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "push",
+    "amt": 0.2
+   },
+   "fx": [],
+   "tr": "whip",
+   "note": "герой снимает на iPhone"
+  },
+  {
+   "line": 3,
+   "from": 0.34,
+   "to": 0.67,
+   "bg": "neonAlley",
+   "bgp": {},
+   "cast": [],
+   "props": [
+    {
+     "type": "phoneBig",
+     "x": 270,
+     "y": 470,
+     "s": 1.35,
+     "z": 0,
+     "kind": "iphone",
+     "screen": "rec",
+     "rot": 0.06
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amt": 0.12
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "экран iPhone: REC и город"
+  },
+  {
+   "line": 3,
+   "from": 0.67,
+   "to": 1,
+   "bg": "neonAlley",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "G3",
+     "pose": "film",
+     "x": 270,
+     "y": 1010,
+     "s": 1.7,
+     "flip": true,
+     "brow": 1
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "panL",
+    "amt": 0.5
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "whip",
+   "note": "девушка снимает"
+  },
+  {
+   "line": 4,
+   "from": 0,
+   "to": 0.4,
+   "bg": "stage",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "G2",
+     "pose": "mic",
+     "x": 270,
+     "y": 1010,
+     "s": 1.7,
+     "flip": false,
+     "mouth": "sing",
+     "smile": 1
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "push",
+    "amt": 0.15
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "cut",
+   "note": "девушка поёт на сцене"
+  },
+  {
+   "line": 4,
+   "from": 0.4,
+   "to": 0.75,
+   "bg": "stage",
+   "bgp": {},
+   "cast": [],
+   "props": [
+    {
+     "type": "phoneBig",
+     "x": 270,
+     "y": 470,
+     "s": 1.3,
+     "z": 0,
+     "kind": "samsung",
+     "screen": "rec",
+     "rot": -0.05
+    }
+   ],
+   "camera": {
+    "move": "dutch",
+    "amt": 0.1
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "экран Samsung: запись концерта"
+  },
+  {
+   "line": 4,
+   "from": 0.75,
+   "to": 1,
+   "bg": "stage",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "G4",
+     "pose": "cheer",
+     "x": 140,
+     "y": 1000,
+     "s": 1.5,
+     "flip": false,
+     "mouth": "sing"
+    },
+    {
+     "id": "G1",
+     "pose": "cheer",
+     "x": 400,
+     "y": 1000,
+     "s": 1.5,
+     "flip": true,
+     "mouth": "sing"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "pull",
+    "amt": 0.15
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "whip",
+   "note": "девушки в зале"
+  },
+  {
+   "line": 5,
+   "from": 0,
+   "to": 0.3,
+   "bg": "studio",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "A",
+     "pose": "call",
+     "x": 270,
+     "y": 1010,
+     "s": 1.8,
+     "flip": false,
+     "brow": 2
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "push",
+    "amt": 0.18
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "звонок маме"
+  },
+  {
+   "line": 5,
+   "from": 0.3,
+   "to": 0.62,
+   "bg": "studio",
+   "bgp": {},
+   "cast": [],
+   "props": [
+    {
+     "type": "phoneBig",
+     "x": 270,
+     "y": 470,
+     "s": 1.35,
+     "z": 0,
+     "kind": "iphone",
+     "screen": "mom",
+     "rot": -0.03
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amt": 0.1
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "сообщения от мамы"
+  },
+  {
+   "line": 5,
+   "from": 0.62,
+   "to": 1,
+   "bg": "studio",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "A",
+     "pose": "point",
+     "x": 160,
+     "y": 1010,
+     "s": 1.5,
+     "flip": false,
+     "mouth": "sing"
+    }
+   ],
+   "props": [
+    {
+     "type": "bin",
+     "x": 410,
+     "y": 880,
+     "s": 1.5,
+     "z": -1
+    },
+    {
+     "type": "fallMic",
+     "x": 0,
+     "y": 0,
+     "s": 1.5,
+     "z": 1,
+     "x0": 150,
+     "y0": 420,
+     "x1": 405,
+     "y1": 770
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amt": 0.08
+   },
+   "fx": [
+    "flash"
+   ],
+   "tr": "whip",
+   "note": "микрофон летит в урну"
+  },
+  {
+   "line": 6,
+   "from": 0,
+   "to": 0.35,
+   "bg": "road",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "A",
+     "pose": "idle",
+     "x": 237,
+     "y": 730,
+     "s": 0.3,
+     "flip": false
+    },
+    {
+     "id": "G1",
+     "pose": "idle",
+     "x": 322,
+     "y": 730,
+     "s": 0.3,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "type": "carBody",
+     "x": 270,
+     "y": 700,
+     "s": 1.05,
+     "z": -1,
+     "part": "back"
+    },
+    {
+     "type": "carBody",
+     "x": 270,
+     "y": 700,
+     "s": 1.05,
+     "z": 1,
+     "part": "front"
+    }
+   ],
+   "camera": {
+    "move": "shake",
+    "amt": 1
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "whip",
+   "note": "погоня: машина по ночному городу"
+  },
+  {
+   "line": 6,
+   "from": 0.35,
+   "to": 0.7,
+   "bg": "road",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "B",
+     "pose": "mic",
+     "x": 258,
+     "y": 805,
+     "s": 0.42,
+     "flip": false,
+     "mouth": "sing"
+    },
+    {
+     "id": "G2",
+     "pose": "idle",
+     "x": 350,
+     "y": 805,
+     "s": 0.42,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "type": "carBody",
+     "x": 300,
+     "y": 760,
+     "s": 1.6,
+     "z": -1,
+     "part": "back"
+    },
+    {
+     "type": "carBody",
+     "x": 300,
+     "y": 760,
+     "s": 1.6,
+     "z": 1,
+     "part": "front"
+    }
+   ],
+   "camera": {
+    "move": "panL",
+    "amt": 0.4
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "cut",
+   "note": "внутри машины"
+  },
+  {
+   "line": 6,
+   "from": 0.7,
+   "to": 1,
+   "bg": "neonAlley",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "G3",
+     "pose": "cheer",
+     "x": 150,
+     "y": 1000,
+     "s": 1.5,
+     "flip": false,
+     "mouth": "sing"
+    },
+    {
+     "id": "G2",
+     "pose": "vsign",
+     "x": 390,
+     "y": 1000,
+     "s": 1.5,
+     "flip": true,
+     "smile": 1
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "dutch",
+    "amt": 0.1
+   },
+   "fx": [
+    "flash"
+   ],
+   "tr": "whip",
+   "note": "девушки кричат"
+  },
+  {
+   "line": 7,
+   "from": 0,
+   "to": 0.5,
+   "bg": "neonAlley",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "G1",
+     "pose": "film",
+     "x": 270,
+     "y": 1010,
+     "s": 1.7,
+     "flip": false,
+     "brow": 1
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "panR",
+    "amt": 0.5
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "съёмка"
+  },
+  {
+   "line": 7,
+   "from": 0.5,
+   "to": 1,
+   "bg": "road",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "A",
+     "pose": "idle",
+     "x": 237,
+     "y": 730,
+     "s": 0.3,
+     "flip": false
+    },
+    {
+     "id": "G4",
+     "pose": "idle",
+     "x": 322,
+     "y": 730,
+     "s": 0.3,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "type": "carBody",
+     "x": 270,
+     "y": 700,
+     "s": 1.05,
+     "z": -1,
+     "part": "back"
+    },
+    {
+     "type": "carBody",
+     "x": 270,
+     "y": 700,
+     "s": 1.05,
+     "z": 1,
+     "part": "front"
+    }
+   ],
+   "camera": {
+    "move": "shake",
+    "amt": 1
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "whip",
+   "note": "машина проезжает"
+  },
+  {
+   "line": 8,
+   "from": 0,
+   "to": 0.5,
+   "bg": "stage",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "B",
+     "pose": "mic",
+     "x": 270,
+     "y": 1020,
+     "s": 1.9,
+     "flip": false,
+     "mouth": "sing"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "punch",
+    "amt": 0.1
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "flash",
+   "note": "вокал крупно"
+  },
+  {
+   "line": 8,
+   "from": 0.5,
+   "to": 1,
+   "bg": "stage",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "G2",
+     "pose": "hairf",
+     "x": 140,
+     "y": 1000,
+     "s": 1.5,
+     "flip": false,
+     "smile": 1
+    },
+    {
+     "id": "G4",
+     "pose": "cheer",
+     "x": 400,
+     "y": 1000,
+     "s": 1.5,
+     "flip": true,
+     "mouth": "sing"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "pull",
+    "amt": 0.2
+   },
+   "fx": [],
+   "tr": "whip",
+   "note": "танцпол"
+  },
+  {
+   "line": 9,
+   "from": 0,
+   "to": 0.5,
+   "bg": "roof",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "A",
+     "pose": "cross",
+     "x": 270,
+     "y": 1010,
+     "s": 1.8,
+     "flip": false,
+     "brow": 3
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "pull",
+    "amt": 0.2
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "герой на крыше, думает о маме"
+  },
+  {
+   "line": 9,
+   "from": 0.5,
+   "to": 1,
+   "bg": "studio",
+   "bgp": {},
+   "cast": [],
+   "props": [
+    {
+     "type": "phoneBig",
+     "x": 270,
+     "y": 470,
+     "s": 1.35,
+     "z": 0,
+     "kind": "iphone",
+     "screen": "mom"
+    },
+    {
+     "type": "bin",
+     "x": 420,
+     "y": 900,
+     "s": 1.3,
+     "z": 1
+    },
+    {
+     "type": "fallMic",
+     "x": 0,
+     "y": 0,
+     "s": 1.3,
+     "z": 1,
+     "x0": 120,
+     "y0": 300,
+     "x1": 420,
+     "y1": 800
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amt": 0.1
+   },
+   "fx": [
+    "flash"
+   ],
+   "tr": "whip",
+   "note": "микрофон в урну"
+  },
+  {
+   "line": 10,
+   "from": 0,
+   "to": 0.5,
+   "bg": "wall",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "A",
+     "pose": "cheer",
+     "x": 120,
+     "y": 1330,
+     "s": 3.4,
+     "flip": false,
+     "sil": "rgba(8,3,18,.82)"
+    },
+    {
+     "id": "B",
+     "pose": "point",
+     "x": 430,
+     "y": 1330,
+     "s": 3.4,
+     "flip": true,
+     "sil": "rgba(8,3,18,.82)"
+    },
+    {
+     "id": "B",
+     "pose": "idle",
+     "x": 270,
+     "y": 1010,
+     "s": 1.3,
+     "flip": false
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "push",
+    "amt": 0.14
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "тени на стене"
+  },
+  {
+   "line": 10,
+   "from": 0.5,
+   "to": 1,
+   "bg": "wall",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "A",
+     "pose": "cheer",
+     "x": 120,
+     "y": 1330,
+     "s": 3.4,
+     "flip": false,
+     "sil": "rgba(8,3,18,.82)"
+    },
+    {
+     "id": "B",
+     "pose": "point",
+     "x": 430,
+     "y": 1330,
+     "s": 3.4,
+     "flip": true,
+     "sil": "rgba(8,3,18,.82)"
+    },
+    {
+     "id": "G1",
+     "pose": "point",
+     "x": 210,
+     "y": 1010,
+     "s": 1.7,
+     "flip": false,
+     "look": 3
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "pull",
+    "amt": 0.12
+   },
+   "fx": [],
+   "tr": "whip",
+   "note": "рука тянется к тени"
+  },
+  {
+   "line": 11,
+   "from": 0,
+   "to": 0.5,
+   "bg": "roof",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "B",
+     "pose": "cheer",
+     "x": 270,
+     "y": 1010,
+     "s": 1.7,
+     "flip": false,
+     "mouth": "sing"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "rise",
+    "amt": 1
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "cut",
+   "note": "камера идёт вверх"
+  },
+  {
+   "line": 11,
+   "from": 0.5,
+   "to": 1,
+   "bg": "roof",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "A",
+     "pose": "point",
+     "x": 270,
+     "y": 1010,
+     "s": 1.8,
+     "flip": false,
+     "look": -3,
+     "mouth": "sing"
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "rise",
+    "amt": 1
+   },
+   "fx": [],
+   "tr": "whip",
+   "note": "выше"
+  },
+  {
+   "line": 12,
+   "from": 0,
+   "to": 0.4,
+   "bg": "wall",
+   "bgp": {},
+   "cast": [],
+   "props": [
+    {
+     "type": "phoneBig",
+     "x": 270,
+     "y": 470,
+     "s": 1.35,
+     "z": 0,
+     "kind": "samsung",
+     "screen": "feed"
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "amt": 0.12
+   },
+   "fx": [],
+   "tr": "cut",
+   "note": "экран: ленты и цитаты"
+  },
+  {
+   "line": 12,
+   "from": 0.4,
+   "to": 0.75,
+   "bg": "pink",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "G1",
+     "pose": "hairf",
+     "x": 90,
+     "y": 1030,
+     "s": 1.15,
+     "flip": false
+    },
+    {
+     "id": "G2",
+     "pose": "vsign",
+     "x": 200,
+     "y": 1030,
+     "s": 1.15,
+     "flip": true
+    },
+    {
+     "id": "G3",
+     "pose": "cheer",
+     "x": 340,
+     "y": 1030,
+     "s": 1.15,
+     "flip": false
+    },
+    {
+     "id": "G4",
+     "pose": "vsign",
+     "x": 450,
+     "y": 1030,
+     "s": 1.15,
+     "flip": true
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "pull",
+    "amt": 0.15
+   },
+   "fx": [
+    "speed"
+   ],
+   "tr": "flash",
+   "note": "финал: все девушки"
+  },
+  {
+   "line": 12,
+   "from": 0.75,
+   "to": 1,
+   "bg": "pink",
+   "bgp": {},
+   "cast": [
+    {
+     "id": "A",
+     "pose": "vsign",
+     "x": 180,
+     "y": 1010,
+     "s": 1.7,
+     "flip": false,
+     "smile": 1
+    },
+    {
+     "id": "B",
+     "pose": "vsign",
+     "x": 370,
+     "y": 1010,
+     "s": 1.7,
+     "flip": true,
+     "smile": 1
+    }
+   ],
+   "props": [],
+   "camera": {
+    "move": "pull",
+    "amt": 0.12
+   },
+   "fx": [
+    "flash"
+   ],
+   "tr": "whip",
+   "note": "финал: герои"
+  }
+ ]
+}

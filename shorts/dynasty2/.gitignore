@@ -1,0 +1,6 @@
+out/
+*.mp3
+*.m4a
+*.wav
+config/lyrics.json
+config/words.json
