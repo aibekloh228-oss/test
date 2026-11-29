@@ -1,0 +1,62 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#1a1030">
+<canvas id="c" width="1600" height="1000"></canvas>
+<script>
+const OUT='#15131c', SKIN='#f2cdb4', SKIN2='#e1ad94';
+function hero(x, ctx, ox, oy, S, o={}){
+  ctx.save(); ctx.translate(ox,oy); ctx.scale(S,S); ctx.lineJoin='round'; ctx.lineCap='round'; ctx.lineWidth=5; ctx.strokeStyle=OUT;
+  const full=o.full;
+  if(full){ // ноги
+    ctx.fillStyle='#1b1a22'; [[-52,0],[8,0]].forEach(p=>{ ctx.beginPath(); ctx.roundRect(p[0],520,44,420,14); ctx.fill(); ctx.stroke(); });
+    ctx.fillStyle='#0e0d12'; [[-62,935],[0,935]].forEach(p=>{ ctx.beginPath(); ctx.roundRect(p[0],925,66,28,12); ctx.fill(); ctx.stroke(); });
+  }
+  // пиджак
+  ctx.fillStyle='#17161d'; ctx.beginPath(); ctx.moveTo(-135,250); ctx.quadraticCurveTo(-120,210,-62,205); ctx.lineTo(62,205); ctx.quadraticCurveTo(120,210,135,250); ctx.lineTo(150,full?600:760); ctx.lineTo(-150,full?600:760); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // грудь (голая) + тату кинжал/крылья
+  ctx.fillStyle=SKIN; ctx.beginPath(); ctx.moveTo(-58,205); ctx.lineTo(58,205); ctx.lineTo(10,440); ctx.lineTo(-10,440); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.clip();
+  ctx.fillStyle='#d8452a'; [[-1],[1]].forEach(([s])=>{ ctx.beginPath(); ctx.moveTo(s*4,310); ctx.quadraticCurveTo(s*70,270,s*62,225); ctx.quadraticCurveTo(s*34,258,s*28,300); ctx.quadraticCurveTo(s*40,330,s*8,350); ctx.fill(); });
+  ctx.fillStyle='#f0a030'; [[-1],[1]].forEach(([s])=>{ ctx.beginPath(); ctx.moveTo(s*4,330); ctx.quadraticCurveTo(s*40,310,s*38,282); ctx.quadraticCurveTo(s*20,300,s*8,318); ctx.fill(); });
+  ctx.fillStyle='#4b4f5a'; ctx.beginPath(); ctx.moveTo(-6,215); ctx.lineTo(6,215); ctx.lineTo(4,330); ctx.lineTo(0,350); ctx.lineTo(-4,330); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  // лацканы
+  ctx.fillStyle='#0f0e14'; [[-1],[1]].forEach(([s])=>{ ctx.beginPath(); ctx.moveTo(s*60,205); ctx.lineTo(s*118,300); ctx.lineTo(s*34,440); ctx.lineTo(s*8,440); ctx.lineTo(s*58,300); ctx.closePath(); ctx.fill(); ctx.stroke(); });
+  // руки
+  ctx.fillStyle='#17161d'; [[-1],[1]].forEach(([s])=>{ ctx.beginPath(); ctx.roundRect(s>0?118:-178,240,60,full?330:420,26); ctx.fill(); ctx.stroke(); ctx.fillStyle=SKIN; ctx.beginPath(); ctx.arc(s*148,(full?580:668),30,0,6.3); ctx.fill(); ctx.stroke(); ctx.fillStyle='#17161d'; });
+  // шея
+  ctx.fillStyle=SKIN; ctx.beginPath(); ctx.roundRect(-40,150,80,70,16); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=SKIN2; ctx.beginPath(); ctx.moveTo(-40,170); ctx.quadraticCurveTo(0,215,40,170); ctx.lineTo(40,150); ctx.lineTo(-40,150); ctx.fill();
+  // тату на шее
+  ctx.fillStyle='#2a2a33'; ctx.font='bold 16px serif'; ctx.save(); ctx.translate(24,196); ctx.rotate(.5); ctx.fillText('MCM',0,0); ctx.restore(); ctx.save(); ctx.translate(-34,188); ctx.rotate(-.4); ctx.fillText('ℒ',0,0); ctx.restore();
+  // уши
+  ctx.fillStyle=SKIN; [[-1],[1]].forEach(([s])=>{ ctx.beginPath(); ctx.ellipse(s*92,100,16,30,0,0,6.3); ctx.fill(); ctx.stroke(); });
+  // голова
+  ctx.fillStyle=SKIN; ctx.beginPath(); ctx.moveTo(-86,70); ctx.quadraticCurveTo(-92,170,-40,196); ctx.quadraticCurveTo(0,212,40,196); ctx.quadraticCurveTo(92,170,86,70); ctx.quadraticCurveTo(80,-30,0,-34); ctx.quadraticCurveTo(-80,-30,-86,70); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // тень скулы
+  ctx.fillStyle='rgba(180,120,100,.28)'; ctx.beginPath(); ctx.moveTo(86,80); ctx.quadraticCurveTo(92,170,40,196); ctx.quadraticCurveTo(70,150,64,90); ctx.fill();
+  // волосы: короткая стрижка + фейд на висках
+  ctx.fillStyle='#16151b'; ctx.beginPath(); ctx.moveTo(-88,64); ctx.quadraticCurveTo(-96,-30,0,-58); ctx.quadraticCurveTo(96,-30,88,64); ctx.lineTo(78,18); ctx.quadraticCurveTo(40,-8,0,-4); ctx.quadraticCurveTo(-40,-8,-78,18); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='rgba(60,58,70,.75)'; [[-1],[1]].forEach(([s])=>{ ctx.beginPath(); ctx.moveTo(s*88,64); ctx.lineTo(s*78,18); ctx.lineTo(s*70,20); ctx.lineTo(s*74,66); ctx.closePath(); ctx.fill(); });
+  // брови
+  ctx.strokeStyle='#1a1418'; ctx.lineWidth=9; const k=o.brow||0;
+  ctx.beginPath(); ctx.moveTo(-64,50+k); ctx.quadraticCurveTo(-42,38,-18,48-k); ctx.stroke(); ctx.beginPath(); ctx.moveTo(18,48-k); ctx.quadraticCurveTo(42,38,64,50+k); ctx.stroke();
+  // глаза
+  ctx.lineWidth=4; ctx.strokeStyle=OUT; const gx=o.look||0;
+  [[-1],[1]].forEach(([s])=>{ ctx.fillStyle='#fff'; ctx.beginPath(); ctx.ellipse(s*40,72,23,12,0,0,6.3); ctx.fill(); ctx.stroke(); ctx.fillStyle='#8a7a3a'; ctx.beginPath(); ctx.arc(s*40+gx,72,10,0,6.3); ctx.fill(); ctx.fillStyle='#111'; ctx.beginPath(); ctx.arc(s*40+gx,72,5,0,6.3); ctx.fill(); });
+  // нос
+  ctx.strokeStyle='#b07d6a'; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(4,84); ctx.quadraticCurveTo(14,116,-6,124); ctx.stroke();
+  // усики + бородка + рот
+  ctx.fillStyle='#2a2025'; ctx.beginPath(); ctx.moveTo(-34,142); ctx.quadraticCurveTo(0,132,34,142); ctx.quadraticCurveTo(0,138,-34,142); ctx.fill(); ctx.strokeStyle='#2a2025'; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(-34,142); ctx.quadraticCurveTo(0,130,34,142); ctx.stroke();
+  ctx.strokeStyle='#8a4a48'; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(-20,156); ctx.quadraticCurveTo(0,160+(o.smile||0),20,154); ctx.stroke();
+  ctx.fillStyle='#2a2025'; ctx.beginPath(); ctx.ellipse(0,184,18,10,0,0,6.3); ctx.fill();
+  // тату 666 на лбу
+  ctx.fillStyle='#24232c'; ctx.font='bold 30px "Times New Roman", serif'; ctx.textAlign='center'; ctx.fillText('666',24,28);
+  ctx.restore();
+}
+const c=document.getElementById('c').getContext('2d');
+const g=c.createLinearGradient(0,0,0,1000); g.addColorStop(0,'#241446'); g.addColorStop(1,'#0e0820'); c.fillStyle=g; c.fillRect(0,0,1600,1000);
+c.fillStyle='rgba(255,90,170,.18)'; c.beginPath(); c.arc(1250,200,260,0,6.3); c.fill();
+hero(0,c,380,60,.95,{full:true,look:3});            // в полный рост
+hero(0,c,1000,260,2.2,{look:-4,brow:4});            // крупный план
+c.fillStyle='#fff'; c.font='28px sans-serif'; c.fillText('полный рост',250,985); c.fillText('крупный план',900,985);
+window.DONE=true;
+</script>
