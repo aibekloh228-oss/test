@@ -23,7 +23,8 @@ def custom(line):
         p=f"assets/custom_voice/{line['id']}.{ext}"
         if os.path.exists(p):
             out=f"out/voice/{line['id']}.wav"
-            subprocess.check_call(['ffmpeg','-y','-v','error','-i',p,'-af','silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse','-ar','44100','-ac','1',out])
+            n=float(CH[line['speaker']]['voice'].get('customPitch',0)); r=2**(n/12); pre=f'asetrate=44100*{r},aresample=44100,atempo={1/r},' if n else ''
+            subprocess.check_call(['ffmpeg','-y','-v','error','-i',p,'-af',pre+'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse','-ar','44100','-ac','1',out])
             with wave.open(out) as w: return w.getnframes()/w.getframerate()
     return None
 def synth(line):

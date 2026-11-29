@@ -30,7 +30,8 @@
    "voice": {
     "model": "ru_RU-dmitri-medium",
     "pitch": 3,
-    "speed": 1.0
+    "speed": 1.0,
+    "customPitch": 3
    },
    "pants": "#2b3a5e",
    "shoes": "#f2f2f4"
@@ -67,7 +68,8 @@
    "voice": {
     "model": "ru_RU-denis-medium",
     "pitch": -2,
-    "speed": 1.05
+    "speed": 1.05,
+    "customPitch": 0
    },
    "pants": "#2a2d3a",
    "shoes": "#14141a"
@@ -102,7 +104,8 @@
    "voice": {
     "model": "ru_RU-dmitri-medium",
     "pitch": 0,
-    "speed": 1.0
+    "speed": 1.0,
+    "customPitch": 0
    },
    "pants": "#c9b59a",
    "shoes": "#f0f0f4"
@@ -114,7 +117,8 @@
    "voice": {
     "model": "ru_RU-irina-medium",
     "pitch": 0,
-    "speed": 1.0
+    "speed": 1.0,
+    "customPitch": 0
    }
   },
   "son_pro": {
@@ -148,7 +152,8 @@
    "voice": {
     "model": "ru_RU-dmitri-medium",
     "pitch": 3,
-    "speed": 1.0
+    "speed": 1.0,
+    "customPitch": 0
    },
    "pants": "#171a28",
    "shoes": "#ffffff"
@@ -177,7 +182,8 @@
    "voice": {
     "model": "ru_RU-dmitri-medium",
     "pitch": 1,
-    "speed": 1.0
+    "speed": 1.0,
+    "customPitch": 0
    }
   },
   "worker2": {
@@ -204,7 +210,8 @@
    "voice": {
     "model": "ru_RU-dmitri-medium",
     "pitch": 1,
-    "speed": 1.0
+    "speed": 1.0,
+    "customPitch": 0
    }
   }
  },
