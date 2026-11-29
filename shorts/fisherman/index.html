@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Рыбак и луна</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+
+// ---------------------------------------------------------------- settings
+const FPS = 30, OVERLAP = 0.25;           // растворение 0.25 c (как в эталоне)
+const P = new URLSearchParams(location.search);
+const W = +(P.get('w') || 720), H = +(P.get('h') || 1280);
+
+// ---------------------------------------------------------------- presets (свет по времени суток)
+const C = (h) => new THREE.Color(h);
+const TOD = {
+  night:  { top:'#050b36', hor:'#2d58b8', deep:'#05205e', shal:'#2a68b8', fog:'#18377e', hemiS:'#6a86ff', hemiG:'#101a44', hemiI:.65, dir:'#a8c0ff', dirI:.9,  tint:'#c4d4ff', stars:1,  moonI:1,  lant:1.0, hill:'#0c1a4a' },
+  sunset: { top:'#4a3a8a', hor:'#ffa055', deep:'#6a3a74', shal:'#d8708a', fog:'#f0955f', hemiS:'#ffc890', hemiG:'#5a3a5a', hemiI:.8,  dir:'#ffb070', dirI:1.2, tint:'#ffd8b0', stars:0,  moonI:.25, lant:.2, hill:'#5a3a72' },
+  dusk:   { top:'#161c5e', hor:'#c8689c', deep:'#222570', shal:'#9a5ca0', fog:'#7a5a9a', hemiS:'#a890ff', hemiG:'#2a2050', hemiI:.7,  dir:'#c8a0ff', dirI:.8,  tint:'#e6c8ff', stars:.4, moonI:.6, lant:.7, hill:'#2c2268' },
+  warm:   { top:'#050b36', hor:'#2d58b8', deep:'#05205e', shal:'#2a68b8', fog:'#18377e', hemiS:'#7a8cff', hemiG:'#2a1a44', hemiI:.75, dir:'#a8c0ff', dirI:.8,  tint:'#ffe4c0', stars:1,  moonI:1,  lant:2.6, hill:'#0c1a4a' },
+};
+
+// ---------------------------------------------------------------- сюжет и план съёмки
+const M0 = [3, -16];                       // луна в озере
+const SH = [
+ { w:'Один рыбак решил поймать луну.', tod:'night',
+   cam:[[1.5,.5,-5],[3,.3,-16],[2.2,1.0,-9.5],[3,.7,-16]], moon:{from:[...M0,1,0],to:[...M0,1,0]}, ch:[] },
+ { w:'Каждый вечер он сидел на пирсе', tod:'sunset',
+   cam:[[-3,1.5,2],[1.5,1.6,-12],[-1.8,1.45,-.2],[1.2,1.7,-14]], moon:{from:[...M0,1,0],to:[...M0,1,0]},
+   ch:[{id:'F',x:0,z:-3.5,e:'calm'}] },
+ { w:'и смотрел, как она плавает в озере.', tod:'dusk',
+   cam:[[2.8,1.3,-.5],[0,1.2,-3.5],[1.6,1.2,-2.2],[2.5,.4,-13]], moon:{from:[...M0,1,0],to:[4,-15,1,0]},
+   ch:[{id:'F',x:0,z:-3.5,e:'calm'}] },
+ { w:'Жена сказала: «Это просто отражение».', tod:'warm',
+   cam:[[4.2,1.6,5.2],[-.5,1.3,1.2],[3,1.5,4.2],[-.2,1.3,1.4]], moon:{from:[...M0,1,0],to:[...M0,1,0]},
+   ch:[{id:'W',x:-1.5,z:2.3,e:'neutral',e2:'sad'},{id:'F',x:.5,z:-.4,e:'determined'}] },
+ { w:'Он не слушал.', tod:'night',
+   cam:[[0,1.5,.9],[0,1.3,-3.5],[0,1.5,.1],[.3,1.35,-3.5]], moon:{from:[...M0,1,0],to:[...M0,1,0]},
+   ch:[{id:'F',x:0,z:-3.5,e:'determined'}] },
+ { w:'Закинул сеть', tod:'night', dur:1.5,
+   cam:[[-2,2.2,-1],[2,.5,-10],[1,1.6,-8],[3,.3,-15]], moon:{from:[...M0,1,0],to:[...M0,1,0]},
+   net:{from:[.5,2,-5,.3],to:[3,.05,-15,2.4]}, ch:[{id:'F',x:0,z:-3.5,e:'determined'}] },
+ { w:'луна рассыпалась.', tod:'night',
+   cam:[[3,1.2,-8],[3,.1,-16],[3,2.2,-11.5],[3,.1,-16]], moon:{from:[...M0,1,0],to:[...M0,.9,1]},
+   net:{from:[3,.05,-15,2.4],to:[3,.05,-15,2.4]}, ch:[], chime:1 },
+ { w:'Он ждал', tod:'night',
+   cam:[[1.6,1.2,.6],[0,1.2,-3.5],[1.2,1.15,-.2],[0,1.2,-3.5]], moon:{from:[...M0,.9,1],to:[...M0,.9,.6]},
+   ch:[{id:'F',x:0,z:-3.5,e:'sad'}] },
+ { w:'и луна собралась снова.', tod:'night',
+   cam:[[-1,.6,-5],[3,.2,-16],[2.5,.9,-10],[3,.2,-16]], moon:{from:[...M0,.9,.7],to:[...M0,1,0]}, ch:[], chime:1 },
+ { w:'Соседи смеялись.', tod:'warm',
+   cam:[[.5,1.0,6.2],[-.3,1.3,2.3],[.3,1.1,5.2],[-.3,1.3,2.3]], moon:{from:[...M0,1,0],to:[...M0,1,0]},
+   ch:[{id:'N1',x:-1.5,z:2.5,e:'laugh'},{id:'N2',x:.8,z:2.2,e:'laugh'}] },
+ { w:'Он не сдавался.', tod:'night',
+   cam:[[.8,.7,-2.2],[-3.2,1.3,-6],[-.2,.8,-2.4],[-3.2,1.3,-6]], moon:{from:[...M0,1,0],to:[...M0,1,0]},
+   ch:[{id:'F',x:-3.2,z:-6,y:.22,e:'determined'}] },
+ { w:'Грёб всю ночь,', tod:'night',
+   cam:[[-8,1.6,-8],[-3,.8,-8],[-6,1.6,-11],[-1.5,.8,-10]], moon:{from:[...M0,1,0],to:[...M0,1,0]},
+   ch:[{id:'F',x:-3.2,z:-6,x2:-1.5,z2:-10,y:.22,e:'determined'}] },
+ { w:'но луна уходила дальше.', tod:'night',
+   cam:[[-2.5,1.4,-5],[4,.3,-22],[-1.5,1.4,-8],[7,.3,-34]], moon:{from:[...M0,1,0],to:[9,-38,.8,0]},
+   ch:[{id:'F',x:-1.5,z:-10,y:.22,e:'sad'}] },
+ { w:'И тогда он замер.', tod:'night',
+   cam:[[4.5,3.5,2],[0,.8,-4],[3,2.4,0],[0,1,-4]], moon:{from:[...M0,1,0],to:[...M0,1,0]},
+   ch:[{id:'F',x:0,z:-3.5,e:'calm'}] },
+ { w:'Перестал ловить.', tod:'night',
+   cam:[[-1.8,1.4,.5],[0,1.25,-3.5],[-1.3,1.4,-.2],[0,1.3,-3.5]], moon:{from:[...M0,1,0],to:[...M0,1,0]},
+   ch:[{id:'F',x:0,z:-3.5,e:'calm'}] },
+ { w:'Просто смотрел.', tod:'night',
+   cam:[[0,.5,-6],[3,.3,-16],[.6,.6,-8.2],[3,.3,-16]], moon:{from:[...M0,1,0],to:[...M0,1,0]}, ch:[] },
+ { w:'Луна подплыла сама.', tod:'night',
+   cam:[[-3,1.5,-1.5],[.5,.2,-7],[-2.2,1.2,-2.4],[.5,.2,-5.5]], moon:{from:[...M0,1,0],to:[.8,-6.5,1.3,0]},
+   ch:[{id:'F',x:0,z:-3.5,e:'shock'}], chime:1 },
+ { w:'Он поднял сеть', tod:'night',
+   cam:[[2.8,1.2,.2],[0,1.3,-3.5],[2.2,1.5,-1.2],[.6,1.6,-5]], moon:{from:[.8,-6.5,1.3,0],to:[.8,-6.5,1.3,0]},
+   net:{from:[.8,2.0,-5.6,2.6],to:[.8,2.9,-5.4,2.6]}, ch:[{id:'F',x:0,z:-3.5,e:'laugh'}] },
+ { w:'и озеро поднялось в небо.', tod:'night', dur:3.9, lift:true,
+   cam:[[0,1.0,.8],[0,3.5,-12],[0,1.5,-.6],[0,15,-14]], moon:{from:[.8,-6.5,1.3,0],to:[.8,-6.5,1.3,0]},
+   ch:[{id:'F',x:0,z:-3.5,e:'shock'}], chime:1 },
+];
+// тайминги: ~0.62 c на слово
+let tcur = 0;
+SH.forEach(s => { s.words = s.w.split(' '); s.dur = s.dur || Math.max(1.3, s.words.length * 0.62); s.start = tcur; tcur += s.dur; });
+const TOTAL = tcur;
+window.TOTAL = TOTAL;
+
+// ---------------------------------------------------------------- renderer / scene
+const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(58, W/H, .1, 600);
+scene.fog = new THREE.FogExp2(0x18377e, .012);
+
+const hemi = new THREE.HemisphereLight(0xffffff, 0x222244, .7); scene.add(hemi);
+const dir = new THREE.DirectionalLight(0xffffff, .9); dir.position.set(10,20,-30); scene.add(dir);
+const lantern = new THREE.PointLight(0xffa850, 1, 16, 1.6); lantern.position.set(1.3,1.9,-1.2); scene.add(lantern);
+const hutLight = new THREE.PointLight(0xff9a40, 1, 14, 1.6); hutLight.position.set(-4,2.2,5); scene.add(hutLight);
+
+// небо
+const skyMat = new THREE.ShaderMaterial({ side:THREE.BackSide, depthWrite:false, fog:false,
+  uniforms:{ top:{value:C('#000')}, hor:{value:C('#fff')} },
+  vertexShader:'varying vec3 p; void main(){p=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform vec3 top,hor; varying vec3 p; void main(){float e=clamp(normalize(p).y,0.,1.); gl_FragColor=vec4(mix(hor,top,pow(e,.55)),1.);}' });
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(300,32,16), skyMat));
+
+// облака (мягкие спрайты)
+const clouds=[]; for(let i=0;i<10;i++){ const m=new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex('rgba(255,255,255,.55)','rgba(255,255,255,0)'), transparent:true, depthWrite:false, fog:false, opacity:.5 }));
+  const a=(i/10)*6.283+.3; m.position.set(Math.cos(a)*230, 40+Math.random()*60, Math.sin(a)*230-30); m.scale.set(120+Math.random()*80,30+Math.random()*20,1); scene.add(m); clouds.push(m); }
+// звёзды
+const sg = new THREE.BufferGeometry(); const sp = [];
+for (let i=0;i<700;i++){ const a=Math.random()*6.283, e=Math.acos(Math.random()*.95+.05)*.9+.12, r=280; sp.push(Math.cos(a)*Math.sin(e)*r, Math.cos(e)*r*.9+8, Math.sin(a)*Math.sin(e)*r); }
+sg.setAttribute('position', new THREE.Float32BufferAttribute(sp,3));
+const dotTex=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');const g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.4,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return new THREE.CanvasTexture(c);})();
+const starMat = new THREE.PointsMaterial({ color:0xffffff, size:5, map:dotTex, sizeAttenuation:false, transparent:true, fog:false, depthWrite:false });
+const stars = new THREE.Points(sg, starMat); scene.add(stars);
+
+// свечение (радиальный градиент)
+function glowTex(c0='rgba(255,244,200,1)', c1='rgba(255,230,160,0)') {
+  const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d');
+  const g=x.createRadialGradient(128,128,0,128,128,128); g.addColorStop(0,c0); g.addColorStop(.35,'rgba(255,236,170,.35)'); g.addColorStop(1,c1);
+  x.fillStyle=g; x.fillRect(0,0,256,256); return new THREE.CanvasTexture(c);
+}
+const GLOW = glowTex();
+// луна в небе
+const moonSky = new THREE.Mesh(new THREE.SphereGeometry(6.5,32,16), new THREE.MeshBasicMaterial({ color:0xfff1c4, fog:false }));
+moonSky.position.set(16,34,-95); scene.add(moonSky);
+const moonHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map:GLOW, blending:THREE.AdditiveBlending, transparent:true, depthWrite:false, fog:false }));
+moonHalo.scale.set(70,70,1); moonHalo.position.copy(moonSky.position); scene.add(moonHalo);
+const sun = new THREE.Mesh(new THREE.SphereGeometry(9,32,16), new THREE.MeshBasicMaterial({ color:0xffe2a0, fog:false }));
+sun.position.set(22,5,-100); scene.add(sun);
+const sunHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex('rgba(255,200,120,1)','rgba(255,150,80,0)'), blending:THREE.AdditiveBlending, transparent:true, depthWrite:false, fog:false }));
+sunHalo.scale.set(150,150,1); sunHalo.position.copy(sun.position); scene.add(sunHalo);
+
+// вода (шейдер)
+const waterMat = new THREE.ShaderMaterial({ side:THREE.DoubleSide,
+  uniforms:{ uT:{value:0}, uDeep:{value:C('#000')}, uShal:{value:C('#000')}, uHor:{value:C('#000')}, uMoon:{value:new THREE.Vector2(3,-16)}, uMI:{value:1}, uAlpha:{value:1} },
+  vertexShader:'varying vec3 w; void main(){ vec4 q=modelMatrix*vec4(position,1.); w=q.xyz; gl_Position=projectionMatrix*viewMatrix*q; }',
+  fragmentShader:`uniform float uT,uMI,uAlpha; uniform vec3 uDeep,uShal,uHor; uniform vec2 uMoon; varying vec3 w;
+   void main(){
+     vec3 V=normalize(cameraPosition-w);
+     float fr=pow(1.-clamp(abs(V.y),0.,1.),2.6);
+     float s=sin(w.x*.9+uT*.8)*.5+sin(w.z*1.3-uT*.6)*.5+sin((w.x+w.z)*2.1+uT*1.3)*.3;
+     float near=1.-smoothstep(0.,40.,distance(w.xz,cameraPosition.xz));
+     vec3 c=mix(uDeep,uShal,.3+.22*s+near*.25);
+     c=mix(c,uHor,fr*.72);
+     vec2 d=w.xz-uMoon; float r=length(d*vec2(1.,.55));
+     float g=exp(-r*.32)*(.55+.45*s)*uMI;
+     c+=vec3(1.,.88,.55)*g*.45*(.4+.6*smoothstep(.0,.6,s*.5+.5));
+     float rip=.5+.5*sin(length(d)*5.-uT*2.);
+     c+=vec3(1.,.9,.6)*rip*exp(-length(d)*.55)*.12*uMI;
+     gl_FragColor=vec4(c,uAlpha); }`,
+  transparent:true });
+const lakeGroup = new THREE.Group(); scene.add(lakeGroup);
+const lake = new THREE.Mesh(new THREE.PlaneGeometry(500,500), waterMat); lake.rotation.x=-Math.PI/2; lakeGroup.add(lake);
+
+// луна в озере: диск + осколки
+const moonLake = new THREE.Group(); scene.add(moonLake);
+const moonTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(110,100,10,128,128,150);g.addColorStop(0,'#fffbe6');g.addColorStop(1,'#f6dd98');x.fillStyle=g;x.fillRect(0,0,256,256);
+  x.fillStyle='rgba(190,160,90,.22)';[[90,90,34],[160,70,22],[150,150,40],[80,170,26],[190,130,18],[120,50,14]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],p[2],0,6.3);x.fill();});return new THREE.CanvasTexture(c);})();
+const MY=1.35;
+const mDisc = new THREE.Mesh(new THREE.SphereGeometry(1.3,40,28), new THREE.MeshBasicMaterial({ map:moonTex, transparent:true, fog:false }));
+mDisc.position.y=MY; moonLake.add(mDisc);
+const mGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map:GLOW, blending:THREE.AdditiveBlending, transparent:true, depthWrite:false, fog:false })); mGlow.position.y=MY; mGlow.scale.set(6.5,6.5,1); moonLake.add(mGlow);
+const mHalo = new THREE.Mesh(new THREE.PlaneGeometry(5,5), new THREE.MeshBasicMaterial({ map:GLOW, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false, fog:false, opacity:.45 }));
+mHalo.rotation.x=-Math.PI/2; mHalo.position.y=.06; moonLake.add(mHalo);
+const shards=[]; for(let i=0;i<16;i++){ const a=i/16*6.283+Math.random()*.4, r=2.2+Math.random()*4;
+  const m=new THREE.Mesh(new THREE.SphereGeometry(.16+Math.random()*.18,10,8), new THREE.MeshBasicMaterial({ color:0xfff0b8, transparent:true, fog:false }));
+  moonLake.add(m); shards.push({m,a,r,s:.3+Math.random()*.35}); }
+
+// суша, холмы, деревья, пирс, хижина, лодка
+const std = (c,o={}) => new THREE.MeshLambertMaterial({ color:c, ...o });
+const hillMats = [];
+function hill(x,y,z,sx,sy,sz,layer){ const m=std('#123'); hillMats.push([m,layer]);
+  const h=new THREE.Mesh(new THREE.SphereGeometry(1,28,14,0,6.283,0,1.571),m); h.position.set(x,y,z); h.scale.set(sx,sy,sz); scene.add(h); }
+[[-70,0,-120,70,26,30,0],[10,0,-150,90,34,35,0],[80,0,-125,70,22,28,0],[-35,0,-95,42,14,18,1],[45,0,-90,45,12,16,1],[-95,0,-60,40,26,40,2],[100,0,-55,40,22,40,2],[-22,0,-70,26,7,10,2]].forEach(a=>hill(...a));
+const shoreMat = std('#27553d'); const shore = new THREE.Mesh(new THREE.BoxGeometry(80,2,60), shoreMat); shore.position.set(0,-1,30); scene.add(shore);
+const shoreMat2 = std('#1f4a36'); const shore2 = new THREE.Mesh(new THREE.BoxGeometry(14,2,60), shoreMat2); shore2.position.set(-47,-.6,-4); scene.add(shore2);
+const dock = std('#8a5a38'); const plankM = std('#a06a40');
+for(let i=0;i<20;i++){ const p=new THREE.Mesh(new THREE.BoxGeometry(1.6,.12,.42), plankM); p.position.set(0,.33,3.6-i*.5); scene.add(p); }
+for(let i=0;i<8;i++){ const q=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,1.1,8), dock); q.position.set(i%2?-.75:.75,0,3.2-Math.floor(i/2)*2.6); scene.add(q); }
+const post = new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1.9,8), dock); post.position.set(1.3,.95,-1.2); scene.add(post);
+const lampBulb = new THREE.Mesh(new THREE.SphereGeometry(.16,12,10), new THREE.MeshBasicMaterial({ color:0xffc870, fog:false })); lampBulb.position.set(1.3,1.9,-1.2); scene.add(lampBulb);
+const lampGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex('rgba(255,190,100,1)','rgba(255,150,60,0)'), blending:THREE.AdditiveBlending, transparent:true, depthWrite:false })); lampGlow.scale.set(3,3,1); lampGlow.position.copy(lampBulb.position); scene.add(lampGlow);
+// хижина
+const hut = new THREE.Group(); hut.position.set(-5,0,6.5);
+const hb=new THREE.Mesh(new THREE.BoxGeometry(4.2,2.6,3.2), std('#c2905a')); hb.position.set(0,1.3,0); hut.add(hb);
+const hr=new THREE.Mesh(new THREE.ConeGeometry(3.4,1.9,4), std('#8a3a3a')); hr.position.set(0,3.5,0); hr.rotation.y=Math.PI/4; hut.add(hr);
+const win = new THREE.Mesh(new THREE.PlaneGeometry(.9,.9), new THREE.MeshBasicMaterial({ color:0xffc060, fog:false })); win.position.set(.8,1.5,1.62); hut.add(win);
+scene.add(hut);
+// деревья
+function tree(x,z,s){ const g=new THREE.Group(); g.position.set(x,0,z); g.scale.setScalar(s);
+  const t=new THREE.Mesh(new THREE.CylinderGeometry(.18,.26,1.6,8), std('#5a3a2a')); t.position.y=.8; g.add(t);
+  const cols=['#2e7a48','#37905a','#2b6e42'];
+  [[0,2.0,1.4],[0,3.0,1.1],[0,3.9,.75]].forEach((a,i)=>{ const c=new THREE.Mesh(new THREE.ConeGeometry(a[2],1.6,10), std(cols[i])); c.position.y=a[1]; g.add(c); }); scene.add(g); }
+[[-9,3,1.3],[-12,8,1.6],[7,6,1.4],[10,11,1.7],[-3,12,1.5],[4,14,1.3],[14,5,1.5],[-16,4,1.8],[-8,-.5,1.1],[9,-1,1.2],[-30,-4,2],[-36,-10,2.3]].forEach(a=>tree(...a));
+// камыш
+const reedM = std('#2a6a4a');
+for(let i=0;i<46;i++){ const r=new THREE.Mesh(new THREE.ConeGeometry(.04,1.2+Math.random()*.8,5), reedM); r.position.set(-14+Math.random()*28, .5, -.3-Math.random()*1.6); r.rotation.z=(Math.random()-.5)*.3; scene.add(r); }
+// лодка
+const boat = new THREE.Group();
+const hullGeo = new THREE.SphereGeometry(1,24,12,0,6.283,1.571,1.571);
+const hull = new THREE.Mesh(hullGeo, new THREE.MeshLambertMaterial({ color:0x7a4a2a, side:THREE.DoubleSide })); hull.scale.set(1,.6,2.3); hull.position.y=.3; boat.add(hull);
+const rim = new THREE.Mesh(new THREE.TorusGeometry(1,.05,6,32), std('#c08a50')); rim.rotation.x=Math.PI/2; rim.scale.set(1,2.3,1); rim.position.y=.3; boat.add(rim);
+boat.position.set(-3.2,.05,-6); scene.add(boat); boat.visible=false;
+
+// светлячки
+const ffGeo = new THREE.BufferGeometry(); const ffp=[]; for(let i=0;i<45;i++) ffp.push(-6+Math.random()*12, .3+Math.random()*2.6, 4-Math.random()*16);
+ffGeo.setAttribute('position', new THREE.Float32BufferAttribute(ffp,3));
+const ffMat = new THREE.PointsMaterial({ color:0xfff0a0, map:dotTex, size:.12, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false, fog:false }); const fireflies = new THREE.Points(ffGeo, ffMat); scene.add(fireflies);
+
+// сеть
+function netTex(){ const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d'); x.clearRect(0,0,256,256);
+  x.strokeStyle='rgba(255,246,214,.95)'; x.lineWidth=3; for(let i=0;i<=8;i++){ x.beginPath(); x.moveTo(i*32,0); x.lineTo(i*32,256); x.stroke(); x.beginPath(); x.moveTo(0,i*32); x.lineTo(256,i*32); x.stroke(); }
+  x.globalCompositeOperation='destination-in'; const g=x.createRadialGradient(128,128,40,128,128,126); g.addColorStop(0,'#fff'); g.addColorStop(.9,'#fff'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,256,256); return new THREE.CanvasTexture(c); }
+const net = new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshBasicMaterial({ map:netTex(), transparent:true, side:THREE.DoubleSide, depthWrite:false, fog:false })); net.rotation.x=-Math.PI/2; scene.add(net);
+
+// ---------------------------------------------------------------- 2D-персонажи (спрайты) в 3D-мире
+const CHARS = {
+  F:{ robe:'#2f6fbf', belt:'#d8b24a', hat:'straw' },
+  W:{ robe:'#c4486a', belt:'#f2d8a0', hat:'bun' },
+  N1:{ robe:'#4a9a58', belt:'#6a3a20', hat:'cap' },
+  N2:{ robe:'#8a5aba', belt:'#e8c04a', hat:'flat' },
+};
+const OUT = '#1d1d26', texCache = {};
+function charTex(id, expr){
+  const k=id+expr; if(texCache[k]) return texCache[k];
+  const ch=CHARS[id], c=document.createElement('canvas'); c.width=512; c.height=1024; const x=c.getContext('2d');
+  x.lineJoin='round'; x.lineCap='round'; x.lineWidth=8; x.strokeStyle=OUT;
+  const cx=256, cy=270, R=150;
+  // ноги/ступни
+  x.fillStyle='#2a2a34'; [[196,985],[316,985]].forEach(p=>{ x.beginPath(); x.ellipse(p[0],p[1],48,22,0,0,6.3); x.fill(); x.stroke(); });
+  // руки
+  x.fillStyle=ch.robe; [[-1],[1]].forEach(([s])=>{ x.save(); x.translate(cx+s*118,470); x.rotate(s*.1); x.beginPath(); x.roundRect(-30,0,60,260,28); x.fill(); x.stroke(); x.restore();
+    x.fillStyle='#fdfdfb'; x.beginPath(); x.arc(cx+s*136,745,32,0,6.3); x.fill(); x.stroke(); x.fillStyle=ch.robe; });
+  // халат
+  x.beginPath(); x.moveTo(cx-80,410); x.lineTo(cx+80,410); x.lineTo(cx+135,985); x.lineTo(cx-135,985); x.closePath(); x.fill(); x.stroke();
+  x.fillStyle=ch.belt; x.fillRect(cx-104,690,208,40); x.strokeRect(cx-104,690,208,40);
+  x.fillStyle='#fdfdfb'; x.beginPath(); x.moveTo(cx-34,410); x.lineTo(cx,500); x.lineTo(cx+34,410); x.closePath(); x.fill(); x.stroke();
+  // шея + голова
+  x.fillStyle='#fdfdfb'; x.beginPath(); x.arc(cx,cy,R,0,6.3); x.fill(); x.stroke();
+  // головной убор
+  if(ch.hat==='straw'){ x.fillStyle='#e8c060'; x.beginPath(); x.moveTo(cx-215,cy-70); x.lineTo(cx,cy-250); x.lineTo(cx+215,cy-70); x.quadraticCurveTo(cx,cy-30,cx-215,cy-70); x.fill(); x.stroke(); }
+  if(ch.hat==='bun'){ x.fillStyle='#2b2030'; x.beginPath(); x.arc(cx,cy-165,52,0,6.3); x.fill(); x.stroke(); x.beginPath(); x.arc(cx,cy-30,R+3,3.4,6.02); x.lineTo(cx+R,cy-70); x.fill(); x.stroke(); x.fillStyle='#c4486a'; x.fillRect(cx-R,cy-72,R*2,26); }
+  if(ch.hat==='cap'){ x.fillStyle='#c4483a'; x.beginPath(); x.arc(cx,cy-60,R,3.3,6.12); x.closePath(); x.fill(); x.stroke(); x.fillRect(cx-R-10,cy-66,R*2+60,26); }
+  if(ch.hat==='flat'){ x.fillStyle='#2f7a58'; x.beginPath(); x.roundRect(cx-120,cy-165,240,64,16); x.fill(); x.stroke(); x.fillRect(cx-170,cy-110,340,20); x.strokeRect(cx-170,cy-110,340,20); }
+  // лицо
+  x.strokeStyle=OUT; x.fillStyle=OUT; x.lineWidth=9;
+  const ex=56, ey=cy+8, line=(a,b,c2,d)=>{ x.beginPath(); x.moveTo(a,b); x.lineTo(c2,d); x.stroke(); };
+  const dots=()=>{ [-1,1].forEach(s=>{ x.beginPath(); x.arc(cx+s*ex,ey,12,0,6.3); x.fill(); }); };
+  if(expr==='neutral'){ dots(); line(cx-90,ey-50,cx-30,ey-52); line(cx+30,ey-52,cx+90,ey-50); line(cx-26,ey+68,cx+26,ey+68); }
+  if(expr==='determined'){ dots(); line(cx-90,ey-62,cx-28,ey-36); line(cx+28,ey-36,cx+90,ey-62); line(cx-30,ey+70,cx+30,ey+70); }
+  if(expr==='sad'){ dots(); line(cx-90,ey-38,cx-30,ey-62); line(cx+30,ey-62,cx+90,ey-38); x.beginPath(); x.arc(cx,ey+92,30,3.5,5.9); x.stroke(); }
+  if(expr==='calm'){ [-1,1].forEach(s=>{ x.beginPath(); x.arc(cx+s*ex,ey-8,22,.25,2.9); x.stroke(); }); line(cx-84,ey-50,cx-30,ey-54); line(cx+30,ey-54,cx+84,ey-50); x.beginPath(); x.arc(cx,ey+50,32,.3,2.85); x.stroke(); }
+  if(expr==='shock'){ x.fillStyle='#fff'; [-1,1].forEach(s=>{ x.beginPath(); x.arc(cx+s*ex,ey,26,0,6.3); x.fill(); x.stroke(); }); x.fillStyle=OUT; [-1,1].forEach(s=>{ x.beginPath(); x.arc(cx+s*ex,ey,8,0,6.3); x.fill(); });
+    x.beginPath(); x.arc(cx-ex,ey-75,34,3.5,5.9); x.stroke(); x.beginPath(); x.arc(cx+ex,ey-75,34,3.5,5.9); x.stroke(); x.beginPath(); x.ellipse(cx,ey+80,22,32,0,0,6.3); x.fill(); }
+  if(expr==='laugh'){ [-1,1].forEach(s=>{ x.beginPath(); x.arc(cx+s*ex,ey+12,26,3.4,6.0); x.stroke(); }); line(cx-92,ey-48,cx-30,ey-60); line(cx+30,ey-60,cx+92,ey-48);
+    x.beginPath(); x.moveTo(cx-58,ey+48); x.lineTo(cx+58,ey+48); x.quadraticCurveTo(cx,ey+150,cx-58,ey+48); x.fill(); x.fillStyle='#ee7a8a'; x.beginPath(); x.ellipse(cx,ey+96,26,14,0,0,6.3); x.fill(); }
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return (texCache[k]=t);
+}
+const sprites = {}; const shadowTex = (()=>{ const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d'); const g=x.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,'rgba(0,0,0,.55)'); g.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=g; x.fillRect(0,0,128,128); return new THREE.CanvasTexture(c); })();
+for(const id of Object.keys(CHARS)){
+  const g=new THREE.Group(); const body=new THREE.Mesh(new THREE.PlaneGeometry(1.15,2.3), new THREE.MeshBasicMaterial({ map:charTex(id,'neutral'), transparent:true, alphaTest:.04, fog:false }));
+  body.position.y=1.15; g.add(body); const sh=new THREE.Mesh(new THREE.PlaneGeometry(1.7,.9), new THREE.MeshBasicMaterial({ map:shadowTex, transparent:true, depthWrite:false })); sh.rotation.x=-Math.PI/2; sh.position.y=.02; g.add(sh);
+  g.visible=false; scene.add(g); sprites[id]={g,body};
+}
+
+// ---------------------------------------------------------------- вспомогательные
+const mix = (a,b,t)=>a+(b-a)*t, clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const sstep = t=>{ t=clamp(t); return t*t*(3-2*t); };
+const ease = u => .45*u + .55*sstep(u);             // мягкое ускорение, камера не замирает
+const tmp = new THREE.Color();
+
+function applyTod(name){
+  const T=TOD[name];
+  skyMat.uniforms.top.value.set(T.top); skyMat.uniforms.hor.value.set(T.hor);
+  waterMat.uniforms.uDeep.value.set(T.deep); waterMat.uniforms.uShal.value.set(T.shal); waterMat.uniforms.uHor.value.set(T.hor);
+  scene.fog.color.set(T.fog); scene.fog.density = name==='sunset' ? .009 : .012;
+  hemi.color.set(T.hemiS); hemi.groundColor.set(T.hemiG); hemi.intensity=T.hemiI;
+  dir.color.set(T.dir); dir.intensity=T.dirI; dir.position.set(name==='sunset'?20:10, name==='sunset'?8:22, -30);
+  lantern.intensity=T.lant*1.1; hutLight.intensity=T.lant*.9; lampGlow.material.opacity=clamp(T.lant/1.2,.15,1);
+  starMat.opacity=T.stars; stars.visible=T.stars>0; clouds.forEach(c=>c.material.color.set(T.hor).lerp(tmp.set('#ffffff'),.25));
+  moonSky.visible=moonHalo.visible=T.moonI>.3; moonHalo.material.opacity=T.moonI;
+  sun.visible=sunHalo.visible=name==='sunset';
+  waterMat.uniforms.uMI.value=T.moonI*.6;
+  hillMats.forEach(([m,l])=>{ m.color.set(T.hill).lerp(tmp.set(T.fog), l*.28); });
+  shoreMat.color.set('#27553d').multiply(tmp.set(T.tint)).multiplyScalar(.9);
+  shoreMat2.color.set('#1f4a36').multiply(tmp.set(T.tint)).multiplyScalar(.9);
+  const tint=C(T.tint); Object.values(sprites).forEach(s=>s.body.material.color.copy(tint).multiplyScalar(name==='night'?.9:1));
+  win.material.color.set(name==='sunset'?'#ffd890':'#ffc060');
+  fireflies.visible = name!=='sunset'; ffMat.opacity=name==='dusk'?.5:1;
+}
+
+function setShot(si, tt){          // tt = секунды внутри плана (может быть > dur в зоне растворения)
+  const s=SH[si], u=tt/s.dur; applyTod(s.tod);
+  const k=ease(clamp(u,0,1)) + Math.max(0,u-1)*.55;     // после конца идём дальше с постоянной скоростью
+  const [p0,l0,p1,l1]=s.cam;
+  cam.position.set(mix(p0[0],p1[0],k),mix(p0[1],p1[1],k),mix(p0[2],p1[2],k));
+  cam.lookAt(mix(l0[0],l1[0],k),mix(l0[1],l1[1],k),mix(l0[2],l1[2],k));
+  cam.rotation.z += Math.sin(tt*.9+si)*.006;               // лёгкое дыхание камеры
+  waterMat.uniforms.uT.value = tt + s.start;
+  // луна в озере
+  const a=s.moon.from, b=s.moon.to, m=clamp(u,0,1.2), me=sstep(m);
+  const mx=mix(a[0],b[0],me), mz=mix(a[1],b[1],me), ms=mix(a[2],b[2],me), sc=mix(a[3],b[3],me);
+  moonLake.position.set(mx,0,mz); moonLake.visible=true;
+  mDisc.scale.setScalar(ms*(1-sc*.9)); mDisc.material.opacity=1-sc*.85; mGlow.scale.setScalar(6.5*ms*(1-sc*.4)); mGlow.material.opacity=1-sc*.4; mHalo.scale.setScalar(ms*(1.1-sc*.3)); mHalo.material.opacity=.5*(1-sc*.5);
+  shards.forEach((h,i)=>{ const sd=sc, rr=h.r*(sd), j=Math.sin(tt*1.4+i)*.12*sd; h.m.visible=sd>.02;
+    h.m.position.set(Math.cos(h.a)*rr+j, MY+Math.sin(h.a*2+tt)*rr*.35, Math.sin(h.a)*rr*.8+j); h.m.scale.setScalar(ms*(.4+.8*sd)*(1-.2*sd)); h.m.material.opacity=clamp(sd*2,0,1)*(.85+.15*Math.sin(tt*5+i)); });
+  
+  waterMat.uniforms.uMoon.value.set(mx,mz);
+  // лодка
+  const useBoat=s.ch.some(c=>c.y); boat.visible=useBoat;
+  if(useBoat){ const c=s.ch.find(q=>q.y); const bx=mix(c.x,c.x2??c.x,sstep(u)), bz=mix(c.z,c.z2??c.z,sstep(u)); boat.position.set(bx,Math.sin(tt*2)*.03,bz); boat.rotation.y=Math.PI/2.2; boat.rotation.z=Math.sin(tt*1.6)*.05; }
+  // сеть
+  if(s.net){ const n=s.net, e=sstep(u); net.visible=true; net.position.set(mix(n.from[0],n.to[0],e),mix(n.from[1],n.to[1],e)+ (si===5?Math.sin(e*Math.PI)*1.6:0),mix(n.from[2],n.to[2],e)); net.scale.setScalar(mix(n.from[3],n.to[3],e));
+    net.rotation.z = Math.sin(tt*2)*.1; net.material.opacity=1; if(si===17){ net.rotation.x=-Math.PI/2+ e*.5; } else net.rotation.x=-Math.PI/2; }
+  else net.visible=false;
+  // персонажи
+  Object.values(sprites).forEach(q=>q.g.visible=false);
+  s.ch.forEach((c,i)=>{ const q=sprites[c.id]; q.g.visible=true;
+    const e=sstep(u), x=mix(c.x,c.x2??c.x,e), z=mix(c.z,c.z2??c.z,e), y=(c.y||0.35*(c.z<-.2&&c.z>-5?1:0))+Math.sin(tt*2.6+i)*.025;
+    q.g.position.set(x, c.y ?? (z<-.3&&z>-6&&Math.abs(x)<1?.35:0) + Math.sin(tt*2.6+i)*.025, z);
+    q.g.rotation.y=Math.atan2(cam.position.x-x,cam.position.z-z); q.body.rotation.z=Math.sin(tt*1.7+i)*.025;
+    const ex=(c.e2&&u>.55)?c.e2:c.e; q.body.material.map=charTex(c.id,ex); q.body.material.needsUpdate=true; });
+  // подъём озера (финал)
+  const lift = s.lift ? sstep((u-.15)/.85) : 0;
+  lakeGroup.position.set(0,lift*14,-lift*14); lakeGroup.rotation.x=-lift*.32; waterMat.uniforms.uAlpha.value=1-lift*.35;
+  starMat.opacity=TOD[s.tod].stars*(s.lift?1:1); starMat.size=s.lift?5+lift*5:5;
+  if(s.lift){ moonLake.position.y=lift*14; moonLake.position.z=mz-lift*14; moonSky.position.y=34+lift*6; }
+  else { lakeGroup.position.set(0,0,0); lakeGroup.rotation.x=0; waterMat.uniforms.uAlpha.value=1; moonSky.position.y=34; }
+  const ffp=fireflies.geometry.attributes.position; fireflies.position.set(Math.sin(tt*.7)*.2,Math.sin(tt*1.1)*.15,0);
+  ffMat.opacity=(s.tod==='sunset'?0:(.55+.45*Math.sin(tt*3)));
+  renderer.render(scene,cam);
+}
+
+// ---------------------------------------------------------------- композитинг 2D (растворения, виньетка, субтитры)
+const comp=document.createElement('canvas'); comp.width=W; comp.height=H; document.body.appendChild(comp);
+const cx2=comp.getContext('2d');
+const vg=cx2.createRadialGradient(W/2,H*.48,H*.3,W/2,H*.5,H*.75); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(8,6,24,.42)');
+
+function caption(si,t){
+  const s=SH[si], n=s.words.length, step=s.dur/n; let wi=Math.min(n-1,Math.floor((t-s.start)/step));
+  const word=s.words[wi]; const fs=Math.round(W*.092);
+  cx2.font=`900 ${fs}px Inter, "DejaVu Sans", sans-serif`; cx2.textAlign='center'; cx2.textBaseline='middle'; cx2.lineJoin='round';
+  cx2.lineWidth=fs*.2; cx2.strokeStyle='#000'; cx2.strokeText(word,W/2,H*.70); cx2.fillStyle='#fff'; cx2.fillText(word,W/2,H*.70);
+}
+
+window.renderFrame = (f)=>{
+  const t=Math.min(f/FPS, TOTAL-1e-4);
+  let si=SH.findIndex(s=>t>=s.start && t<s.start+s.dur);
+  cx2.globalAlpha=1; cx2.clearRect(0,0,W,H);
+  // активный план + предыдущий (дорастворяется)
+  const s=SH[si], into=t-s.start;
+  if(si>0 && into<OVERLAP){ const p=SH[si-1]; setShot(si-1, t-p.start); cx2.drawImage(renderer.domElement,0,0); setShot(si,into); cx2.globalAlpha=sstep(into/OVERLAP); cx2.drawImage(renderer.domElement,0,0); cx2.globalAlpha=1; }
+  else { setShot(si,into); cx2.drawImage(renderer.domElement,0,0); }
+  cx2.fillStyle=vg; cx2.fillRect(0,0,W,H);
+  caption(si,t);
+  // финальная вспышка
+  const fl=clamp((t-(TOTAL-.7))/.6); if(fl>0){ cx2.fillStyle=`rgba(255,246,214,${sstep(fl)*.9})`; cx2.fillRect(0,0,W,H); }
+  return comp.toDataURL('image/jpeg',.93).split(',')[1];
+};
+window.SHOTS = SH.map(s=>({start:s.start,dur:s.dur,w:s.w}));
+window.READY=true;
+</script></body></html>
