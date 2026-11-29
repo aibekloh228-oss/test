@@ -1,15 +1,15 @@
 {
- "_help": "Сценарий и тайминги. mode='tts' — тайминги считаются по озвучке (tools/tts.py) и start/end игнорируются. mode='file' — вы кладёте свой аудиофайл (audio.file) и пишете start/end вручную (секунды). Текст субтитров берётся ТОЛЬКО отсюда.",
+ "_help": "Сценарий и тайминги. mode='tts' — тайминги считаются по озвучке (tools/tts.py) и start/end игнорируются. mode='file' — вы кладёте свой аудиофайл (audio.file) и пишете start/end вручную (секунды). Текст субтитров берётся ТОЛЬКО отсюда. Музыка: audio.music = 'beat' (встроенный бит) | 'synth' (тихая подложка) | 'none'; свой трек — audio.musicFile (mp3/wav), он зацикливается и приглушается под голос.",
  "language": "ru",
  "audio": {
   "mode": "tts",
   "file": null,
-  "music": "synth",
+  "music": "beat",
   "musicFile": null,
   "gap": 0.3,
   "lead": 0.4,
   "tail": 1.6,
-  "musicVolume": 0.5
+  "musicVolume": 0.42
  },
  "lines": [
   {
