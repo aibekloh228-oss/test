@@ -31,7 +31,9 @@
     "model": "ru_RU-dmitri-medium",
     "pitch": 3,
     "speed": 1.0
-   }
+   },
+   "pants": "#2b3a5e",
+   "shoes": "#f2f2f4"
   },
   "father": {
    "name": "Отец",
@@ -66,7 +68,9 @@
     "model": "ru_RU-denis-medium",
     "pitch": -2,
     "speed": 1.05
-   }
+   },
+   "pants": "#2a2d3a",
+   "shoes": "#14141a"
   },
   "mentor": {
    "name": "Наставник",
@@ -99,7 +103,9 @@
     "model": "ru_RU-dmitri-medium",
     "pitch": 0,
     "speed": 1.0
-   }
+   },
+   "pants": "#c9b59a",
+   "shoes": "#f0f0f4"
   },
   "narrator": {
    "name": "Диктор",
@@ -108,6 +114,96 @@
    "voice": {
     "model": "ru_RU-irina-medium",
     "pitch": 0,
+    "speed": 1.0
+   }
+  },
+  "son_pro": {
+   "name": "Сын (после успеха)",
+   "gender": "m",
+   "build": "slim",
+   "reference": null,
+   "sprite": null,
+   "skin": "#f6d6c0",
+   "skin2": "#e3ad92",
+   "hair": "#d8b068",
+   "hair2": "#f0d090",
+   "hairStyle": "swoop",
+   "brow": "#b88a4a",
+   "eye": "#5a86b8",
+   "outfit": "jacket",
+   "top": "#1f2f52",
+   "top2": "#0f1830",
+   "accessories": [
+    "sunglasses"
+   ],
+   "face": {
+    "fw": 1.05,
+    "fh": 1.0,
+    "chin": -1,
+    "lid": 0.05,
+    "blush": 0.2,
+    "smile0": 0.9,
+    "bw": 4.0
+   },
+   "voice": {
+    "model": "ru_RU-dmitri-medium",
+    "pitch": 3,
+    "speed": 1.0
+   },
+   "pants": "#171a28",
+   "shoes": "#ffffff"
+  },
+  "worker1": {
+   "name": "Работник 1",
+   "gender": "m",
+   "build": "slim",
+   "skin": "#e8b896",
+   "skin2": "#c98f72",
+   "hair": "#3a2a20",
+   "hair2": "#5a4030",
+   "hairStyle": "short",
+   "brow": "#3a2a20",
+   "eye": "#3a2a20",
+   "outfit": "tee",
+   "top": "#e88a1c",
+   "top2": "#b86a10",
+   "accessories": [],
+   "pants": "#2b2f45",
+   "shoes": "#2a2a32",
+   "face": {
+    "fw": 1.0,
+    "smile0": 0.5
+   },
+   "voice": {
+    "model": "ru_RU-dmitri-medium",
+    "pitch": 1,
+    "speed": 1.0
+   }
+  },
+  "worker2": {
+   "name": "Работник 2",
+   "gender": "m",
+   "build": "slim",
+   "skin": "#f2cdb2",
+   "skin2": "#d8a688",
+   "hair": "#c8903c",
+   "hair2": "#e0b060",
+   "hairStyle": "swoop",
+   "brow": "#a87830",
+   "eye": "#3a2a20",
+   "outfit": "tee",
+   "top": "#e88a1c",
+   "top2": "#b86a10",
+   "accessories": [],
+   "pants": "#2b2f45",
+   "shoes": "#2a2a32",
+   "face": {
+    "fw": 1.0,
+    "smile0": 0.5
+   },
+   "voice": {
+    "model": "ru_RU-dmitri-medium",
+    "pitch": 1,
     "speed": 1.0
    }
   }

@@ -1,6 +1,6 @@
 # «Первый месяц» — вертикальный ролик 9:16 (1080×1920, 30 fps), всё на русском, СТРОГО плоский 2D
 
-Графика только плоская: заливки, чёткий контур, жёсткие графические тени, фон двигается медленнее персонажей (параллакс слоёв). Нет 3D, свечения, размытия и «объёмных» градиентов.
+Графика только плоская (42 коротких плана: крупные, средние, общие, вид сбоку/со спины, детали, машины; финал — живая сцена успеха): заливки, чёткий контур, жёсткие графические тени, фон двигается медленнее персонажей (параллакс слоёв). Нет 3D, свечения, размытия и «объёмных» градиентов.
 Генератор ролика по структуре «ссора → поворот → прокачка → финал». Персонажи, сцены, текст и озвучка меняются в конфигах, без правки кода.
 
 ```
@@ -43,5 +43,5 @@ python3 build.py --w 540 --h 960 --out out/preview.mp4   # быстрый пре
 
 ## Заменить сцены
 `config/scenes.json`: у сцены `lines` (к каким репликам привязана) и доли `from`/`to`, `bg` (room, yard, suburb, photoStudio, loft, warehouse, warehouseExt, luxury, endcard, soft), `cast` (char, pose, x, y, s, say, mood), `props`, `camera`, `fx`, `tr`.
-Позы: idle, plead, fist, point, present, talk, cross, shock, dslr, wave, hip. Настроение: angry, scared, sad, happy, shock, plead, proud, neutral.
+Герои по пояс (`B`): позы idle, plead, fist, point, present, talk, cross, shock, dslr, wave, hip, cheer; `view:"back"` — со спины. Герои в полный рост (`F`, `kind:"full"`): action stand|walk|carry|cross|cheer|fist|pocket|point, view side|front|back. Реквизит: `layer` far|mid|near (передний план двигается быстрее фона). Настроение: angry, scared, sad, happy, shock, plead, proud, neutral.
 Новые фоны/реквизит добавляются функциями в `src/bg.js`.
