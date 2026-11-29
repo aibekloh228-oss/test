@@ -7,7 +7,10 @@ import {drawSubs} from './subs.js';
 
 const P=new URLSearchParams(location.search), W=+(P.get('w')||1080), H=+(P.get('h')||1920), K=W/540;
 const SB=await (await fetch('config/storyboard.json')).json();
-const LY=await (await fetch('config/lyrics.json')).json();
+const SJ=await (await fetch('config/subtitles.json')).json();
+// слова строки получают время пропорционально длине (в пределах start..end из конфига)
+const LY={beat:SJ.audio.beat,dur:SJ.audio.dur,censor:!!(SJ.options&&SJ.options.censor),lines:SJ.lines.map(l=>{ const ws=l.text.trim().split(/\s+/), wt=ws.map(w=>w.length+1), sum=wt.reduce((x,y)=>x+y,0); let acc=l.start;
+  const words=ws.map((w,i)=>{ const d=(l.end-l.start)*wt[i]/sum, o={t:w,s:acc,e:acc+d}; acc+=d; return o; }); return {s:l.start,e:l.end,words,text:l.text}; })};
 const BEAT=LY.beat, TOTAL=LY.dur; window.TOTAL=TOTAL; S.W=W; S.H=H; S.BEAT=BEAT;
 const cv=document.createElement('canvas'); cv.width=W; cv.height=H; document.body.appendChild(cv);
 const mainC=cv.getContext('2d',{willReadFrequently:true}), A=layer(W,H), B=layer(W,H), cA=A.getContext('2d'), cB=B.getContext('2d');

@@ -2,5 +2,5 @@ out/
 *.mp3
 *.m4a
 *.wav
-config/lyrics.json
+config/subtitles.json
 config/words.json
