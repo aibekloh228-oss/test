@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Dinero — lyric-style short</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script>
+// Вертикальный клип: плоский 2D-герой в стиле лирик-видео. 1 план = 1 такт трека (99.4 BPM).
+const P=new URLSearchParams(location.search), W=+(P.get('w')||1080), H=+(P.get('h')||1920);
+const DW=540, DH=960, K=W/DW;                 // рисуем в «дизайн-пикселях» 540×960
+const BPM=99.4, BEAT=60/BPM, BAR=BEAT*4, NSH=12, TOTAL=BAR*NSH, XF=.25;
+window.TOTAL=TOTAL;
+const cv=document.createElement('canvas'); cv.width=W; cv.height=H; document.body.appendChild(cv); let c=cv.getContext('2d'); const mainC=c; const off=document.createElement('canvas'); off.width=W; off.height=H; const offC=off.getContext('2d');
+const mix=(a,b,t)=>a+(b-a)*t, cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), ss=t=>{t=cl(t);return t*t*(3-2*t)};
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const OUT='#15131c', SKIN='#f0c8ae', SKIN2='#dba58c';
+
+// ------------------------------------------------------------------ ГЕРОЙ (плоский 2D)
+// (x,y) — основание шеи на экране, s — масштаб
+function hero(o){
+  o=Object.assign({x:270,y:600,s:1.6,tilt:0,look:0,brow:0,mouth:0,smile:0,glasses:1,mic:false,vsign:false,full:false,dark:0},o);
+  c.save(); c.translate(o.x,o.y); c.scale(o.s,o.s); c.rotate(o.tilt); c.translate(0,-205);
+  c.lineJoin='round'; c.lineCap='round'; c.lineWidth=5; c.strokeStyle=OUT;
+  if(o.full){ c.fillStyle='#1b1a22'; [[-52],[8]].forEach(p=>{c.beginPath();c.roundRect(p[0],520,44,420,14);c.fill();c.stroke();}); c.fillStyle='#0e0d12'; [[-62],[0]].forEach(p=>{c.beginPath();c.roundRect(p[0],925,66,28,12);c.fill();c.stroke();}); }
+  // правая рука (поднятая, V) — под пиджак
+  if(o.vsign){ c.fillStyle='#17161d'; c.save(); c.translate(120,250); c.rotate(.35); c.beginPath(); c.roundRect(-6,-250,58,280,26); c.fill(); c.stroke(); c.restore();
+    c.save(); c.translate(178,-8); c.fillStyle=SKIN; c.beginPath(); c.arc(0,0,30,0,6.3); c.fill(); c.stroke();
+    [-14,14].forEach(a=>{ c.save(); c.rotate(a*Math.PI/180); c.beginPath(); c.roundRect(-8,-78,18,70,9); c.fill(); c.stroke(); c.restore(); }); c.restore(); }
+  // пиджак
+  c.fillStyle='#17161d'; c.beginPath(); c.moveTo(-135,250); c.quadraticCurveTo(-120,210,-62,205); c.lineTo(62,205); c.quadraticCurveTo(120,210,135,250); c.lineTo(150,o.full?600:820); c.lineTo(-150,o.full?600:820); c.closePath(); c.fill(); c.stroke();
+  const r=rng(5); c.fillStyle='rgba(255,255,255,.16)'; for(let i=0;i<120;i++){ const px=-135+r()*270, py=230+r()*(o.full?360:560); if(Math.abs(px)>40||py>450) c.fillRect(px,py,2.2,2.2); }
+  // грудь + тату
+  c.fillStyle=SKIN; c.beginPath(); c.moveTo(-58,205); c.lineTo(58,205); c.lineTo(10,440); c.lineTo(-10,440); c.closePath(); c.fill(); c.stroke();
+  c.save(); c.clip();
+  [[-1],[1]].forEach(([s])=>{ c.fillStyle='#d8452a'; c.beginPath(); c.moveTo(s*4,310); c.quadraticCurveTo(s*70,270,s*62,225); c.quadraticCurveTo(s*34,258,s*28,300); c.quadraticCurveTo(s*40,330,s*8,350); c.fill(); c.fillStyle='#f0a030'; c.beginPath(); c.moveTo(s*4,330); c.quadraticCurveTo(s*40,310,s*38,282); c.quadraticCurveTo(s*20,300,s*8,318); c.fill(); });
+  c.fillStyle='#4b4f5a'; c.beginPath(); c.moveTo(-6,215); c.lineTo(6,215); c.lineTo(4,330); c.lineTo(0,350); c.lineTo(-4,330); c.closePath(); c.fill(); c.restore();
+  c.fillStyle='#0f0e14'; [[-1],[1]].forEach(([s])=>{ c.beginPath(); c.moveTo(s*60,205); c.lineTo(s*118,300); c.lineTo(s*34,440); c.lineTo(s*8,440); c.lineTo(s*58,300); c.closePath(); c.fill(); c.stroke(); });
+  // левая рука / микрофон
+  c.fillStyle='#17161d'; c.beginPath(); c.roundRect(-178,240,60,o.full?330:420,26); c.fill(); c.stroke();
+  if(!o.vsign){ c.beginPath(); c.roundRect(118,240,60,o.full?330:420,26); c.fill(); c.stroke(); }
+  if(o.mic){ c.save(); c.translate(80,168); c.rotate(-.5); c.fillStyle='#25242c'; c.beginPath(); c.roundRect(-14,0,28,120,10); c.fill(); c.stroke(); c.fillStyle='#9a9aa6'; c.beginPath(); c.arc(0,-8,24,0,6.3); c.fill(); c.stroke(); c.restore(); c.fillStyle=SKIN; c.beginPath(); c.arc(112,262,30,0,6.3); c.fill(); c.stroke(); }
+  // шея + тату
+  c.fillStyle=SKIN; c.beginPath(); c.roundRect(-44,140,88,84,16); c.fill(); c.stroke(); c.fillStyle=SKIN2; c.beginPath(); c.moveTo(-44,165); c.quadraticCurveTo(0,218,44,165); c.lineTo(44,140); c.lineTo(-44,140); c.fill();
+  c.fillStyle='#2a2a33'; c.font='bold 15px serif'; c.textAlign='center'; c.save(); c.translate(26,192); c.rotate(.55); c.fillText('MCM',0,0); c.restore(); c.save(); c.translate(-30,186); c.rotate(-.5); c.fillText('SS',0,0); c.restore();
+  // уши
+  c.fillStyle=SKIN; [[-1],[1]].forEach(([s])=>{ c.beginPath(); c.ellipse(s*94,102,17,32,0,0,6.3); c.fill(); c.stroke(); c.strokeStyle='#c28f7a'; c.lineWidth=3; c.beginPath(); c.arc(s*96,104,8,-1.2,1.8); c.stroke(); c.strokeStyle=OUT; c.lineWidth=5; });
+  // голова с угловой челюстью
+  c.fillStyle=SKIN; c.beginPath(); c.moveTo(-86,62); c.quadraticCurveTo(-90,-26,0,-34); c.quadraticCurveTo(90,-26,86,62); c.lineTo(80,128); c.lineTo(46,190); c.quadraticCurveTo(0,214,-46,190); c.lineTo(-80,128); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle='rgba(180,115,95,.3)'; c.beginPath(); c.moveTo(86,70); c.lineTo(80,128); c.lineTo(46,190); c.quadraticCurveTo(70,150,64,90); c.fill();
+  // щетина (усики/бородка/подбородок)
+  c.fillStyle='rgba(40,28,34,.20)'; c.beginPath(); c.moveTo(-60,150); c.quadraticCurveTo(0,215,60,150); c.quadraticCurveTo(0,176,-60,150); c.fill();
+  // волосы: короткая «площадка» + высокий фейд
+  c.fillStyle='#16151b'; c.beginPath(); c.moveTo(-88,60); c.quadraticCurveTo(-98,-34,0,-62); c.quadraticCurveTo(98,-34,88,60); c.lineTo(78,16); c.quadraticCurveTo(40,-12,0,-10); c.quadraticCurveTo(-40,-12,-78,16); c.closePath(); c.fill(); c.stroke();
+  c.strokeStyle='rgba(120,120,140,.35)'; c.lineWidth=2; for(let i=0;i<14;i++){ c.beginPath(); c.moveTo(-60+i*9,-50+Math.abs(i-7)*2); c.lineTo(-56+i*9,-20+Math.abs(i-7)*1.5); c.stroke(); } c.strokeStyle=OUT;
+  c.fillStyle='rgba(70,66,80,.8)'; [[-1],[1]].forEach(([s])=>{ c.beginPath(); c.moveTo(s*88,60); c.lineTo(s*78,16); c.lineTo(s*68,18); c.lineTo(s*72,64); c.closePath(); c.fill(); });
+  // тату: 666 на лбу, точки у глаза
+  c.fillStyle='#26242e'; c.font='bold 28px "Times New Roman",serif'; c.textAlign='center'; c.fillText('666',26,24); c.beginPath(); c.arc(-78,96,2.6,0,6.3); c.arc(-74,104,2.2,0,6.3); c.fill();
+  // брови: тонкие, чуть хмурые
+  const k=o.brow; c.strokeStyle='#17121a'; c.lineWidth=7;
+  c.beginPath(); c.moveTo(-68,46-k*2); c.quadraticCurveTo(-42,34-k,-16,50+k); c.stroke(); c.beginPath(); c.moveTo(16,50+k); c.quadraticCurveTo(42,34-k,68,46-k*2); c.stroke();
+  // глаза: узкие, тяжёлые веки
+  c.lineWidth=4; c.strokeStyle=OUT; const lx=o.look;
+  [[-1],[1]].forEach(([s])=>{ c.save(); c.beginPath(); c.ellipse(s*40,74,23,9.5,0,0,6.3); c.clip(); c.fillStyle='#fff'; c.fillRect(s*40-30,60,60,30);
+    c.fillStyle='#6f6330'; c.beginPath(); c.arc(s*40+lx,73,11,0,6.3); c.fill(); c.fillStyle='#0d0d12'; c.beginPath(); c.arc(s*40+lx,73,5.2,0,6.3); c.fill();
+    c.fillStyle='rgba(240,200,174,.9)'; c.fillRect(s*40-30,58,60,10); c.restore();
+    c.beginPath(); c.ellipse(s*40,74,23,9.5,0,0,6.3); c.stroke(); c.lineWidth=6; c.beginPath(); c.moveTo(s*40-24,70); c.quadraticCurveTo(s*40,60,s*40+24,70); c.stroke(); c.lineWidth=4; });
+  // нос
+  c.strokeStyle='#a9766a'; c.lineWidth=5; c.beginPath(); c.moveTo(3,86); c.quadraticCurveTo(15,118,-8,126); c.stroke(); c.fillStyle='rgba(170,110,95,.35)'; c.beginPath(); c.moveTo(8,90); c.lineTo(24,124); c.lineTo(4,126); c.fill();
+  // усики
+  c.strokeStyle='#2a2025'; c.lineWidth=5; c.beginPath(); c.moveTo(-34,143); c.quadraticCurveTo(0,131,34,143); c.stroke();
+  // рот
+  const m=o.mouth;
+  if(m>.05){ c.fillStyle='#3a1a22'; c.beginPath(); c.ellipse(0,158+m*6,22,4+m*15,0,0,6.3); c.fill(); c.strokeStyle='#8a4a48'; c.lineWidth=5; c.stroke(); c.fillStyle='#fff'; c.fillRect(-14,153+m*0,28,5); }
+  else { c.strokeStyle='#8a4a48'; c.lineWidth=5; c.beginPath(); c.moveTo(-22,155); c.quadraticCurveTo(0,158+o.smile*8,22+o.smile*4,152-o.smile*6); c.stroke(); c.fillStyle='#cf8d82'; c.beginPath(); c.ellipse(0,163,17,6,0,0,6.3); c.fill(); }
+  c.fillStyle='#2a2025'; c.beginPath(); c.ellipse(0,186,16,8,0,0,6.3); c.fill();
+  // очки (0 — сняты высоко над головой, 1 — на лице)
+  const gy=(1-o.glasses)*-150; if(o.glasses<1.01 && o.glassesOn){ }
+  if(o.glassesOn){ c.save(); c.translate(0,gy); c.fillStyle='#0b0b10'; c.strokeStyle='#000'; c.lineWidth=6; [[-1],[1]].forEach(([s])=>{ c.beginPath(); c.roundRect(s*44-38,50,76,50,14); c.fill(); c.stroke(); c.fillStyle='rgba(255,255,255,.28)'; c.beginPath(); c.moveTo(s*44-26,58); c.lineTo(s*44-10,58); c.lineTo(s*44-26,76); c.closePath(); c.fill(); c.fillStyle='#0b0b10'; });
+    c.beginPath(); c.moveTo(-8,70); c.lineTo(8,70); c.stroke(); c.restore(); }
+  c.restore();
+  if(o.dark){ /* затемнение силуэта выполняется на уровне сцены */ }
+}
+
+// ------------------------------------------------------------------ общие элементы
+const gradV=(y0,y1,stops)=>{ const g=c.createLinearGradient(0,y0,0,y1); stops.forEach(([p,col])=>g.addColorStop(p,col)); return g; };
+function bg(stops){ c.fillStyle=gradV(0,DH,stops); c.fillRect(0,0,DW,DH); }
+function bokeh(t,seed,n,cols,size=40,spd=6){ const r=rng(seed); for(let i=0;i<n;i++){ const x=r()*DW, y0=r()*DH, rad=size*(.4+r()), col=cols[Math.floor(r()*cols.length)]; const y=(y0-t*spd*(.5+r())+DH*3)%DH;
+  const g=c.createRadialGradient(x,y,0,x,y,rad); g.addColorStop(0,col+'aa'); g.addColorStop(.7,col+'55'); g.addColorStop(1,col+'00'); c.fillStyle=g; c.beginPath(); c.arc(x,y,rad,0,6.3); c.fill(); } }
+function city(layer,ox,base,hmin,hmax,col,winCol,seed,density=.45){ const r=rng(seed); let x=-40-ox%200; c.fillStyle=col;
+  while(x<DW+60){ const w=50+r()*60, h=hmin+r()*(hmax-hmin); c.fillStyle=col; c.fillRect(x,base-h,w,h); c.fillStyle=winCol;
+    for(let yy=base-h+10; yy<base-12; yy+=16) for(let xx=x+8; xx<x+w-10; xx+=14) if(r()<density) c.fillRect(xx,yy,7,9); x+=w+2; } }
+function rain(t,n=70,alpha=.25){ const r=rng(11); c.strokeStyle=`rgba(200,190,255,${alpha})`; c.lineWidth=1; for(let i=0;i<n;i++){ const x=r()*DW, sp=500+r()*300, y=((r()*DH)+t*sp)%DH; c.beginPath(); c.moveTo(x,y); c.lineTo(x-3,y+22); c.stroke(); } }
+function beams(t,n,hue,alpha=.22){ for(let i=0;i<n;i++){ const ang=Math.sin(t*.9+i*1.7)*.5+(i-n/2)*.28, x0=DW/2+(i-n/2)*70; c.save(); c.translate(x0,-20); c.rotate(ang);
+  const g=c.createLinearGradient(0,0,0,DH*1.1); g.addColorStop(0,`hsla(${hue+i*25},90%,70%,${alpha})`); g.addColorStop(1,`hsla(${hue+i*25},90%,60%,0)`); c.fillStyle=g; c.beginPath(); c.moveTo(-8,0); c.lineTo(8,0); c.lineTo(90,DH*1.1); c.lineTo(-90,DH*1.1); c.fill(); c.restore(); } }
+function disco(x,y,rad,t){ const g=c.createRadialGradient(x-rad*.3,y-rad*.3,2,x,y,rad); g.addColorStop(0,'#fff'); g.addColorStop(.5,'#9a9ab8'); g.addColorStop(1,'#34345a'); c.fillStyle=g; c.beginPath(); c.arc(x,y,rad,0,6.3); c.fill();
+  c.strokeStyle='rgba(20,20,40,.5)'; c.lineWidth=1; for(let i=1;i<8;i++){ c.beginPath(); c.ellipse(x,y,rad*Math.abs(Math.cos(i*.4+t*.3)),rad,0,0,6.3); c.stroke(); c.beginPath(); c.ellipse(x,y,rad,rad*i/8,0,0,6.3); c.stroke(); }
+  c.fillStyle='#fff'; const r=rng(3); for(let i=0;i<14;i++){ const a=r()*6.3+t*.5, d=rad*(1.2+r()*3.2); c.globalAlpha=.4+.4*Math.sin(t*4+i); c.fillRect(x+Math.cos(a)*d,y+Math.sin(a)*d,3,3); } c.globalAlpha=1;
+  c.strokeStyle='#bbb'; c.lineWidth=2; c.beginPath(); c.moveTo(x,y-rad); c.lineTo(x,-20); c.stroke(); }
+function crowd(t,base,rowScale,col,seed,phones=false,beatP=0){ const r=rng(seed); c.fillStyle=col;
+  for(let i=0;i<16;i++){ const x=(i+.5)*DW/15.5+(r()-.5)*20, s=rowScale*(.8+r()*.4), yb=base+Math.sin(t*3+i)*3*rowScale;
+    c.beginPath(); c.ellipse(x,yb-34*s,18*s,22*s,0,0,6.3); c.fill(); c.beginPath(); c.moveTo(x-34*s,yb+80*s); c.quadraticCurveTo(x-30*s,yb-6*s,x,yb-8*s); c.quadraticCurveTo(x+30*s,yb-6*s,x+34*s,yb+80*s); c.fill();
+    if(r()<.55){ const side=r()<.5?-1:1; c.save(); c.translate(x+side*28*s,yb-6*s); c.rotate(side*.25); c.beginPath(); c.roundRect(-7*s,-90*s,14*s,90*s,7*s); c.fill();
+      if(phones){ c.fillStyle=`rgba(220,230,255,${.55+.4*beatP})`; c.beginPath(); c.roundRect(-14*s,-128*s,28*s,44*s,4*s); c.fill(); c.fillStyle=col; } c.restore(); } } }
+function bill(x,y,rot,s,hue=140){ c.save(); c.translate(x,y); c.rotate(rot); c.scale(s,s); c.fillStyle=`hsl(${hue},45%,38%)`; c.strokeStyle='#143a22'; c.lineWidth=3; c.beginPath(); c.roundRect(-44,-22,88,44,5); c.fill(); c.stroke();
+  c.strokeStyle='rgba(255,255,255,.35)'; c.lineWidth=2; c.strokeRect(-38,-16,76,32); c.fillStyle='rgba(255,255,255,.35)'; c.beginPath(); c.arc(0,0,13,0,6.3); c.fill(); c.fillStyle='#143a22'; c.font='bold 18px serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText('$',0,1); c.restore(); }
+function disc(x,y,rad,rot){ c.save(); c.translate(x,y); c.rotate(rot); c.fillStyle='#16151c'; c.beginPath(); c.arc(0,0,rad,0,6.3); c.fill(); c.strokeStyle='rgba(255,255,255,.12)'; c.lineWidth=1; for(let q=.45;q<.95;q+=.1){ c.beginPath(); c.arc(0,0,rad*q,0,6.3); c.stroke(); }
+  c.fillStyle='#d8452a'; c.beginPath(); c.arc(0,0,rad*.28,0,6.3); c.fill(); c.fillStyle='#16151c'; c.beginPath(); c.arc(0,0,rad*.06,0,6.3); c.fill(); c.fillStyle='rgba(255,255,255,.12)'; c.beginPath(); c.moveTo(0,0); c.arc(0,0,rad,-.5,.15); c.fill(); c.restore(); }
+function glow(x,y,rad,col,a=1){ const g=c.createRadialGradient(x,y,0,x,y,rad); g.addColorStop(0,col.replace('A',a)); g.addColorStop(1,col.replace('A',0)); c.fillStyle=g; c.beginPath(); c.arc(x,y,rad,0,6.3); c.fill(); }
+
+// ------------------------------------------------------------------ 12 планов (1 такт = 1 план)
+// t — секунды внутри плана, u — 0..1, bp — пульс удара (1 → 0), bt — номер удара в такте
+const SC=[
+ (t,u,bp)=>{ // 1. ночной город, герой во весь рост, камера наезжает
+   bg([[0,'#120a2e'],[.55,'#3a1458'],[1,'#7a2a6e']]); const z=1+.3*u; c.translate(DW/2,600); c.scale(z,z); c.translate(-DW/2,-600);
+   city(0,t*4,640,180,300,'#1a1038','#ffd98a',3,.35); city(1,t*8,700,140,230,'#0f0a26','#ffb86a',8,.4);
+   c.fillStyle=gradV(640,DH,[[0,'#150c2e'],[1,'#07040f']]); c.fillRect(0,640,DW,DH);
+   glow(270,740,200,'rgba(255,150,220,A)',.35+.25*bp);
+   hero({x:270,y:760,s:.56,full:true,look:2,smile:.3}); rain(t,90,.28); },
+ (t,u,bp)=>{ // 2. крупный план, взгляд в сторону
+   bg([[0,'#1a0d3a'],[1,'#4a1a5c']]); bokeh(t,21,16,['#ff6ad5','#8a5aff','#ffb86a'],55,10);
+   const z=1+.12*u; c.translate(DW/2,500); c.scale(z,z); c.translate(-DW/2,-500);
+   hero({x:270,y:640+u*20,s:2.5,look:-7+u*14,brow:3,tilt:-.03+u*.06}); },
+ (t,u,bp)=>{ // 3. телефон: лента
+   bg([[0,'#0c0818'],[1,'#241048']]); bokeh(t,31,10,['#8a5aff','#ff6ad5'],70,5);
+   const z=1+.06*u; c.translate(DW/2,480); c.scale(z,z); c.translate(-DW/2,-480);
+   c.fillStyle='#e6b8a0'; c.strokeStyle=OUT; c.lineWidth=4; c.beginPath(); c.roundRect(120,700,300,260,60); c.fill(); c.stroke();
+   c.fillStyle='#101018'; c.beginPath(); c.roundRect(130,130,280,600,38); c.fill(); c.strokeStyle='#3a3a52'; c.stroke();
+   c.save(); c.beginPath(); c.roundRect(140,142,260,576,30); c.clip(); c.fillStyle='#17142a'; c.fillRect(130,130,280,600);
+   const off=(t*130)%260; for(let i=-1;i<4;i++){ const y=170+i*260+off; c.fillStyle=['#3a2a6a','#6a2a5a','#2a3a6a','#5a3a2a'][((i+Math.floor(t*130/260)+8)%4)]; c.beginPath(); c.roundRect(150,y,240,170,14); c.fill();
+     c.fillStyle='#fff'; c.globalAlpha=.7; c.beginPath(); c.arc(170,y+190,10,0,6.3); c.fill(); c.globalAlpha=1; c.fillStyle=i%2?'#ff3a6a':'#ff6ad5'; c.beginPath(); c.arc(360,y+190,8+4*bp*Math.abs(i%2),0,6.3); c.fill(); }
+   c.fillStyle='#17142a'; c.fillRect(140,142,260,26); c.fillStyle='#8a5aff'; c.fillRect(150,150,70,10); c.restore();
+   c.fillStyle='#f0c8ae'; c.strokeStyle=OUT; c.beginPath(); c.ellipse(350,640,34,70,-.3,0,6.3); c.fill(); c.stroke(); },
+ (t,u,bp)=>{ // 4. клуб, V-знак
+   bg([[0,'#14082e'],[1,'#4a1458']]); beams(t,5,290,.25); disco(430,90,46,t); glow(270,520,260,'rgba(255,90,200,A)',.25+.25*bp);
+   const z=1+.1*u; c.translate(DW/2,600); c.scale(z,z); c.translate(-DW/2,-600);
+   hero({x:250,y:680,s:1.7,vsign:true,smile:1,look:4,tilt:-.04+Math.sin(t*6)*.015,brow:-1}); crowd(t,900,1.1,'#0a0612',4); },
+ (t,u,bp)=>{ // 5. деньги (Dinero)
+   bg([[0,'#12301f'],[.6,'#241048'],[1,'#3a1458']]); glow(270,420,300,'rgba(255,210,90,A)',.28+.2*bp);
+   const z=1+.08*u; c.translate(DW/2,600); c.scale(z,z); c.translate(-DW/2,-600);
+   hero({x:270,y:700,s:1.9,smile:1,look:3,brow:-2,tilt:Math.sin(t*5)*.02});
+   const r=rng(9); for(let i=0;i<46;i++){ const x=r()*DW, sp=120+r()*160, y=((r()*DH*1.4)+t*sp)%(DH*1.4)-120, big=r()<.2; bill(x+Math.sin(t*2+i)*18,y,r()*6.3+t*(.6+r()),big?1.6:.8+r()*.4); } },
+ (t,u,bp)=>{ // 6. сцена, микрофон
+   bg([[0,'#06040e'],[1,'#240a3a']]); beams(t*1.4,4,320,.3); glow(270,780,320,'rgba(255,80,160,A)',.3+.3*bp);
+   const z=1+.1*u; c.translate(DW/2,620); c.scale(z,z); c.translate(-DW/2,-620);
+   const open=(Math.sin(t*Math.PI*2/BEAT*1.0)>0)?.8:.2; hero({x:250,y:690,s:1.9,mic:true,mouth:open,look:2,brow:2,tilt:.03}); },
+ (t,u,bp)=>{ // 7. толпа с телефонами, наезд на сцену
+   bg([[0,'#120a28'],[.5,'#3a1458'],[1,'#7a2a6e']]); const z=1+.25*u; c.translate(DW/2,420); c.scale(z,z); c.translate(-DW/2,-420);
+   beams(t,3,300,.18); glow(270,360,200,'rgba(255,200,255,A)',.4+.3*bp); hero({x:270,y:500,s:.7,vsign:true,smile:1,look:2});
+   crowd(t,860,1.0,'#09050f',7,true,bp); crowd(t*1.3,980,1.5,'#05030a',9,true,bp); },
+ (t,u,bp)=>{ // 8. очки
+   bg([[0,'#1a0d3a'],[1,'#5a1a6a']]); bokeh(t,41,14,['#ff6ad5','#6ad5ff','#ffb86a'],55,12);
+   const z=1+.15*u; c.translate(DW/2,520); c.scale(z,z); c.translate(-DW/2,-520);
+   const g=ss((u-.15)/.3); hero({x:270,y:660,s:2.6,glassesOn:true,glasses:g,look:0,brow:1,smile:.6}); if(g>.97&&g<1.01){ }
+   if(u>.45&&u<.6){ c.fillStyle=`rgba(255,255,255,${(.6-u)*3})`; c.fillRect(0,0,DW,DH); } },
+ (t,u,bp)=>{ // 9. дождь виниловых дисков
+   bg([[0,'#1a0d3a'],[1,'#3a1458']]); bokeh(t,51,10,['#ff6ad5','#8a5aff'],50,8);
+   hero({x:270,y:700,s:2.1,look:Math.sin(t*3)*5,brow:2,tilt:Math.sin(t*3)*.03,smile:.5});
+   const r=rng(17); for(let i=0;i<22;i++){ const x=r()*DW, sp=140+r()*220, rad=14+r()*40, y=((r()*DH*1.4)+t*sp)%(DH*1.4)-80; disc(x,y,rad,r()*6+t*(1+r()*2)); } },
+ (t,u,bp)=>{ // 10. дверной проём, шаг вперёд
+   bg([[0,'#0a1020'],[1,'#141a34']]); c.fillStyle='#1d243f'; c.fillRect(0,0,DW,DH); const gl=.7+.3*bp;
+   c.fillStyle=`rgba(255,190,90,${gl})`; c.fillRect(150,120,240,700); glow(270,470,340,'rgba(255,170,70,A)',.35*gl);
+   c.fillStyle='#10152a'; c.fillRect(138,108,264,16); c.fillRect(138,108,14,724); c.fillRect(388,108,14,724);
+   c.fillStyle=gradV(700,DH,[[0,'rgba(255,170,70,.4)'],[1,'rgba(255,170,70,0)']]); c.beginPath(); c.moveTo(150,820); c.lineTo(390,820); c.lineTo(540,DH); c.lineTo(0,DH); c.fill();
+   c.filter='brightness(.4)'; const s=mix(.8,1.25,ss(u)); hero({x:270,y:mix(640,760,ss(u)),s,look:3,brow:2}); c.filter='none'; },
+ (t,u,bp)=>{ // 11. веер из денег
+   bg([[0,'#1a0d3a'],[1,'#4a1a5c']]); bokeh(t,61,14,['#ffd86a','#ff6ad5'],55,8);
+   hero({x:270,y:480,s:1.6,smile:1,look:-3,brow:-1,tilt:-.04});
+   c.save(); c.translate(270,860); for(let i=0;i<7;i++){ c.save(); c.rotate((i-3)*.18+Math.sin(t*3)*.02+bp*.03*(i-3)); c.translate(0,-230); bill(0,0,Math.PI/2,2.4,130+i*4); c.restore(); } c.restore();
+   c.fillStyle='#f0c8ae'; c.strokeStyle=OUT; c.lineWidth=4; c.beginPath(); c.roundRect(210,800,120,160,40); c.fill(); c.stroke(); },
+ (t,u,bp)=>{ // 12. финал
+   bg([[0,'#2a0a4a'],[1,'#a02a8a']]); c.save(); c.translate(270,420); c.rotate(t*.25); for(let i=0;i<16;i++){ c.rotate(Math.PI/8); c.fillStyle=`rgba(255,200,255,${.07+.06*bp})`; c.beginPath(); c.moveTo(0,0); c.lineTo(-30,900); c.lineTo(30,900); c.fill(); } c.restore();
+   const z=1+.2*u*u; c.translate(DW/2,600); c.scale(z,z); c.translate(-DW/2,-600);
+   hero({x:260,y:690,s:1.9,vsign:true,glassesOn:true,glasses:1,smile:1,tilt:-.03+Math.sin(t*5)*.015});
+   const r=rng(23); for(let i=0;i<16;i++) disc(r()*DW,((r()*DH*1.3)+t*200)%(DH*1.3)-60,12+r()*20,t*(1+r())); }
+];
+
+// ------------------------------------------------------------------ кадр
+function drawShot(i,tl){ // tl — секунды от начала плана (может быть < 0 в зоне растворения)
+  const t=Math.max(0,tl), u=cl(tl/BAR), bt=((t%BAR)/BEAT), bp=Math.exp(-(bt%1)*5);
+  c.save(); c.scale(K,K); c.beginPath(); c.rect(0,0,DW,DH); c.clip();
+  const pz=1+.018*bp; c.translate(DW/2,DH/2); c.scale(pz,pz); c.translate(-DW/2,-DH/2);   // пульс на удар
+  c.lineJoin='round'; SC[i](t,u,bp); c.restore();
+}
+const vg=(()=>{ const g=c.createRadialGradient(W/2,H*.48,H*.3,W/2,H*.5,H*.78); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(6,2,16,.5)'); return g; })();
+window.renderFrame=(f)=>{
+  const T=Math.min(f/30,TOTAL-1e-4), si=Math.min(NSH-1,Math.floor(T/BAR));
+  c.globalAlpha=1; c.fillStyle='#000'; c.fillRect(0,0,W,H);
+  const nxt=si+1, toNext=nxt*BAR-T, fromPrev=T-si*BAR;
+  const blend=(idx,alpha)=>{ c=offC; offC.setTransform(1,0,0,1,0,0); offC.globalAlpha=1; offC.clearRect(0,0,W,H); drawShot(idx,T-idx*BAR); c=mainC; mainC.globalAlpha=alpha; mainC.drawImage(off,0,0); mainC.globalAlpha=1; };
+  if(si>0 && fromPrev<XF/2){ drawShot(si-1,T-(si-1)*BAR); blend(si,.5+fromPrev/XF); }       // окно растворения центрировано на ударе-границе
+  else if(nxt<NSH && toNext<XF/2){ drawShot(si,T-si*BAR); blend(nxt,.5-toNext/XF); }
+  else drawShot(si,T-si*BAR);
+  c.globalAlpha=1; c.fillStyle=vg; c.fillRect(0,0,W,H);
+  const fl=cl((T-(TOTAL-.55))/.5); if(fl>0){ c.fillStyle=`rgba(255,240,255,${ss(fl)*.9})`; c.fillRect(0,0,W,H); }
+  return cv.toDataURL('image/jpeg',.93).split(',')[1];
+};
+window.READY=true;
+</script></body></html>
