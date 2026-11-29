@@ -1,6 +1,6 @@
 # Синтез фоновой музыки и звуков под ролик (без внешних файлов)
-import numpy as np, wave, sys
-SR=44100; DUR=float(sys.argv[1]); out=sys.argv[2]
+import numpy as np, wave, sys, json, os
+SR=44100; T=json.load(open('shots.json')); DUR=T['total']; out=sys.argv[1]
 rng=np.random.default_rng(7); n=int(SR*DUR); t=np.arange(n)/SR
 def env(t0,dur,a=.5,r=1.5):
     e=np.zeros(n); i0=int(t0*SR); i1=min(n,i0+int(dur*SR)); x=np.arange(i1-i0)/SR
@@ -31,16 +31,28 @@ while tt<DUR-1:
 w=lp(rng.normal(size=n),40)*1.4*(0.6+.4*np.sin(2*np.pi*.12*t)); mix+=w*.05
 # шорох при растворениях (короткие «вуш»)
 starts=[0]; 
-for s in [3.1,6.8,11.1,14.2,16.1,17.6,19.0,20.4,22.9,24.3,26.2,28.1,30.6,33.1,34.5,35.9,37.8,39.7]:
+for s in T['starts'][1:]:
     e=env(s-.1,.5,.2,.3); mix+=lp(rng.normal(size=n),12)*e*.12
 # колокольчики-акценты (рассыпалась / собралась / подплыла / финал)
-for s,f in [(18.9,988),(24.2,1175),(36.3,1319),(39.7,1568)]:
+for s,f in [(T['starts'][6]+.1,988),(T['starts'][8]+.4,1175),(T['starts'][16]+.5,1319),(T['starts'][18]+1.6,1568)]:
     for h,a in [(1,1),(2.01,.45),(3.02,.25)]:
         mix+=np.exp(-(t-s).clip(0)*1.5)*(t>=s)*np.sin(2*np.pi*f*h*t)*.07*a
 # финальный подъём + хвост
 rise=np.clip((t-(DUR-3.9))/3.9,0,1)**2; mix+=rise*np.sin(2*np.pi*(220+rise*660)*t)*.05
+# ---- голос диктора
+vo=np.zeros(n)
+for i,(st,vd) in enumerate(zip(T['starts'],T['voice'])):
+    with wave.open(f'voice/line_{i:02d}.wav') as w:
+        sr=w.getframerate(); x=np.frombuffer(w.readframes(w.getnframes()),dtype='<i2').astype(float)/32768
+    x=np.interp(np.arange(0,len(x),sr/SR),np.arange(len(x)),x)
+    i0=int((st+T['voiceOffset'])*SR); i1=min(n,i0+len(x)); vo[i0:i1]+=x[:i1-i0]
+vo=vo/max(1e-6,np.abs(vo).max())*.95
+vo=np.tanh(vo*1.5)/np.tanh(1.5)*.92          # лёгкая компрессия
+a_env=lp(np.abs(vo),int(SR*.12)); a_env=np.clip(a_env/ (a_env.max()+1e-9)*3,0,1)
+duck=1-.55*a_env                              # музыка тише под речью
+mix=mix*duck
 mix*=np.minimum(1,t/1.2)*np.minimum(1,(DUR-t)/.8)
-mix=np.tanh(mix*2.2)*.8
+mix=np.tanh(mix*2.2)*.55+vo*.9
 st=np.stack([mix,np.roll(mix,180)],1); pcm=(st*32767).astype('<i2')
 with wave.open(out,'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes(pcm.tobytes())
 print('audio ok',DUR)

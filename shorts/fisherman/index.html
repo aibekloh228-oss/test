@@ -80,7 +80,10 @@ const SH = [
 ];
 // тайминги: ~0.62 c на слово
 let tcur = 0;
-SH.forEach(s => { s.words = s.w.split(' '); s.dur = s.dur || Math.max(1.3, s.words.length * 0.62); s.start = tcur; tcur += s.dur; });
+const TIM = await (await fetch('shots.json')).json();
+SH.forEach((s,i) => { s.words = s.w.split(' '); s.dur = TIM.dur[i]; s.vd = TIM.voice[i]; s.vo = TIM.voiceOffset; s.start = tcur; tcur += s.dur;
+  const wt = s.words.map(w => w.length + 2), sum = wt.reduce((x,y)=>x+y,0); let acc = 0;
+  s.wstart = wt.map(x => { const v = s.vo + 0.04 + (acc/sum)*s.vd; acc += x; return v; }); });
 const TOTAL = tcur;
 window.TOTAL = TOTAL;
 
@@ -338,7 +341,7 @@ const cx2=comp.getContext('2d');
 const vg=cx2.createRadialGradient(W/2,H*.48,H*.3,W/2,H*.5,H*.75); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(8,6,24,.42)');
 
 function caption(si,t){
-  const s=SH[si], n=s.words.length, step=s.dur/n; let wi=Math.min(n-1,Math.floor((t-s.start)/step));
+  const s=SH[si]; const rel=t-s.start; let wi=0; s.wstart.forEach((ws,k)=>{ if(rel>=ws) wi=k; });
   const word=s.words[wi]; const fs=Math.round(W*.092);
   cx2.font=`900 ${fs}px Inter, "DejaVu Sans", sans-serif`; cx2.textAlign='center'; cx2.textBaseline='middle'; cx2.lineJoin='round';
   cx2.lineWidth=fs*.2; cx2.strokeStyle='#000'; cx2.strokeText(word,W/2,H*.70); cx2.fillStyle='#fff'; cx2.fillText(word,W/2,H*.70);
