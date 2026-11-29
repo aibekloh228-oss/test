@@ -45,3 +45,7 @@ python3 build.py --w 540 --h 960 --out out/preview.mp4   # быстрый пре
 `config/scenes.json`: у сцены `lines` (к каким репликам привязана) и доли `from`/`to`, `bg` (room, yard, suburb, photoStudio, loft, warehouse, warehouseExt, luxury, endcard, soft), `cast` (char, pose, x, y, s, say, mood), `props`, `camera`, `fx`, `tr`.
 Герои по пояс (`B`): позы idle, plead, fist, point, present, talk, cross, shock, dslr, wave, hip, cheer; `view:"back"` — со спины. Герои в полный рост (`F`, `kind:"full"`): action stand|walk|carry|cross|cheer|fist|pocket|point, view side|front|back. Реквизит: `layer` far|mid|near (передний план двигается быстрее фона). Настроение: angry, scared, sad, happy, shock, plead, proud, neutral.
 Новые фоны/реквизит добавляются функциями в `src/bg.js`.
+
+## Своя озвучка (например, ElevenLabs)
+Сгенерируйте каждую реплику отдельным файлом и назовите по id реплики из `config/script.json`: `assets/custom_voice/l1.mp3`, `l2.mp3`, … `l16.mp3` (также `l14b`, `l14c`). Любые реплики без файла озвучит Piper.
+Тайминги пересчитаются автоматически по длине ваших файлов; затем `python3 build.py` (музыка приглушается под голос).

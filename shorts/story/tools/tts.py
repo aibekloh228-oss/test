@@ -17,7 +17,18 @@ def model(name):
         for ext in ('.onnx','.onnx.json'): urllib.request.urlretrieve(base+ext,f'assets/voices/{name}{ext}')
     return p
 voices={}
+def custom(line):
+    # свои озвучки (например, из ElevenLabs): assets/custom_voice/<id>.mp3|wav|m4a|ogg — берутся вместо Piper
+    for ext in ('mp3','wav','m4a','ogg','flac'):
+        p=f"assets/custom_voice/{line['id']}.{ext}"
+        if os.path.exists(p):
+            out=f"out/voice/{line['id']}.wav"
+            subprocess.check_call(['ffmpeg','-y','-v','error','-i',p,'-af','silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse','-ar','44100','-ac','1',out])
+            with wave.open(out) as w: return w.getnframes()/w.getframerate()
+    return None
 def synth(line):
+    d=custom(line)
+    if d is not None: return d
     v=CH[line['speaker']]['voice']; name=v['model']
     if name not in voices: voices[name]=PiperVoice.load(model(name))
     raw=f"out/voice/{line['id']}_raw.wav"; out=f"out/voice/{line['id']}.wav"
